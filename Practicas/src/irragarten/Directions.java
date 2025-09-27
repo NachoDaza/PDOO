@@ -4,10 +4,5 @@
  */
 package irragarten;
 
-/**
- *
- * @author ignac
- */
-public class Direcciones {
-    
-}
+public enum Directions { LEFT, RIGHT, UP, DOWN}
+
