@@ -1,4 +1,4 @@
-//Representa los dos tipos de desplazamientos existentes en el juego. 
+//Representanta a los dos tipos de personajes del juego. 
 
 package irragarten;
 
