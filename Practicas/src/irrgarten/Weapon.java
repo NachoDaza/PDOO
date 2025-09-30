@@ -8,9 +8,9 @@ class Weapon {
     private int uses;
     
     Weapon(float power, int uses){
-    
-        this.uses = uses;
+
         this.power = power;
+        this.uses = uses;
     }
     public float attack(){
         
@@ -20,8 +20,10 @@ class Weapon {
             return power;
         }else return 0.0f;
     }
+    @Override
     public String toString(){
         
         return "\nW[" + power + ", " + uses + "]";
     }   
 }
+
