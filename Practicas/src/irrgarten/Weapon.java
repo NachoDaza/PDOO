@@ -6,18 +6,15 @@ class Weapon {
 
     private float power;
     private int uses;
-    private final static int MAX_USES = 5;
-    private final static int MIN_USES = 0;
-    private final static float MAX_POWER = 1.0f;
     
     Weapon(float power, int uses){
     
-        if(uses > MIN_USES && uses <= MAX_USES)this.uses = uses;
-        else this.uses = 0;
+        this.uses = uses;
+        this.power = power;
     }
     public float attack(){
         
-        if(uses > MIN_USES){
+        if(uses > 0){
             
             uses--;
             return power;
@@ -26,6 +23,5 @@ class Weapon {
     public String toString(){
         
         return "\nW[" + power + ", " + uses + "]";
-    }
-    
+    }   
 }
