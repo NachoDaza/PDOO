@@ -20,9 +20,11 @@ class Shield {
             return protection;
         }else return 0.0f;
     }
+    @Override
     public String toString(){
         
         return "\nS[" + protection + ", " + uses + "]";
     }
 }
+
 
