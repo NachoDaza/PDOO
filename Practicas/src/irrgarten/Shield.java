@@ -7,10 +7,10 @@ class Shield {
     private int uses;
     private float protection;
     
-    Shield(int uses, float protection){
+    Shield(float protection, int uses ){
         
-        this.uses = uses;
         this.protection = protection;
+        this.uses = uses;
     }
     public float protect(){
         
@@ -25,3 +25,4 @@ class Shield {
         return "\nS[" + protection + ", " + uses + "]";
     }
 }
+
