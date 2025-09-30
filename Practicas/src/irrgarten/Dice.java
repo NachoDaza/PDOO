@@ -35,6 +35,41 @@ public class Dice {
     }
     public static boolean resurrectPlayer(){
         
-        return generator.nextBoolean();
+        return generator.nextFloat() < RESURRECT_PROB;
+    }
+    public static int weaponsReward(){
+
+        return generator.nextInt(WEAPONS_REWARD + 1);
+    }
+    public static int shieldsReward(){
+
+        return generator.nextInt(SHIELDS_REWARD + 1);
+    }
+    public static int healthReward(){
+
+        return generator.nextInt(HEALTH_REWARD + 1);
+    }
+    public static float weaponPower(){
+        
+        return generator.nextFloat() * MAX_ATTACK;
+    }
+    public static float shieldPower(){
+        
+        return generator.nextFloat() * MAX_SHIELD;
+    }
+    public static int usesLeft(){
+
+        return generator.nextInt(MAX_USES + 1);
+    }
+    public static float intensity(float competence){
+
+        return generator.nextFloat() * competence;
+    }
+    public static boolean discardElement(int usesLeft){
+        
+        if(usesLeft <= 0) return true;
+        if(usesLeft >= MAX_USES) return false;
+        return generator.nextFloat() < 1.0f - ((float) usesLeft / MAX_USES);
     }
 }
+
