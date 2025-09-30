@@ -24,6 +24,11 @@ class Weapon {
     public String toString(){
         
         return "\nW[" + power + ", " + uses + "]";
-    }   
+    }
+    public boolean discard(){
+        
+        return Dice.discardElement(uses);
+    }
 }
+
 
