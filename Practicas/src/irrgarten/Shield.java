@@ -25,6 +25,11 @@ class Shield {
         
         return "\nS[" + protection + ", " + uses + "]";
     }
+    public boolean discard(){
+        
+        return Dice.discardElement(uses);
+    }
 }
+
 
 
