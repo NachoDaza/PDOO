@@ -44,5 +44,4 @@ class GameState{
         
         return log;
     }
-  
 }
