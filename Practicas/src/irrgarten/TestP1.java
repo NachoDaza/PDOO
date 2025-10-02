@@ -4,7 +4,8 @@ package irrgarten;
 
 public class TestP1 {
     
-    private static final int REPETICIONES = 100;
+    private static final int REPETICIONES = 100, PRUEBAS = 5;
+    private static int contadorResurreccion = 0, contadorDescartes = 0;
     
     public static void main(String[] args){
         
@@ -28,5 +29,22 @@ public class TestP1 {
         System.out.println("Proteccion: " + weapon1.attack());
         System.out.println("Se descarta: " + weapon1.discard());
         System.out.println("Estado final" + weapon1.toString());
+        
+        for(int i = 0; i < REPETICIONES; i++){
+            
+            if(Dice.resurrectPlayer()) contadorResurreccion++;
+            int usos = Dice.usesLeft();
+            if(Dice.discardElement(usos)) contadorDescartes++;
+        }
+        System.out.println("Resurrecciones: " + contadorResurreccion + "/" + REPETICIONES);
+        System.out.println("Descartes: " + contadorDescartes + "/" + REPETICIONES);
+        System.out.println("Prueba de " + PRUEBAS + " randoms:");
+        for(int i=0; i < PRUEBAS; i++){
+            
+            System.out.println("Inteligencia " + Dice.randomIntelligence() + " fuerza " + Dice.randomStrength() 
+            + " weapon reward " + Dice.weaponsReward() + " shield reward " + Dice.shieldsReward() + " health reward "
+             + Dice.healthReward() + " uses left " + Dice.usesLeft() + " weapon power " + Dice.weaponPower()
+             + " shield power " + Dice.shieldPower());
+        }
     }
 }
