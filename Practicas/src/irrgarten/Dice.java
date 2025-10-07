@@ -17,11 +17,11 @@ public class Dice {
     private final static int MAX_SHIELD = 2;
     private static Random generator = new Random();
     
-    public static int randomPos(int max){
+    public static int randomPos(int max){               //sin probar
         
         return generator.nextInt(max);
     }
-    public static int whoStarts(int nplayers){
+    public static int whoStarts(int nplayers){          //sin probar
         
         return generator.nextInt(nplayers);
     }
@@ -61,7 +61,7 @@ public class Dice {
 
         return generator.nextInt(MAX_USES + 1);
     }
-    public static float intensity(float competence){
+    public static float intensity(float competence){    //sin probar
 
         return generator.nextFloat() * competence;
     }
