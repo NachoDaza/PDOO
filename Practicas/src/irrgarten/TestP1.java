@@ -19,19 +19,14 @@ public class TestP1 {
         GameCharacter monster1 = GameCharacter.MONSTER;
         
         Weapon weapon1 = new Weapon(Dice.weaponPower(), Dice.usesLeft());
-        System.out.println("Arma creada" + weapon1.toString());
-        System.out.println("Ataque: " + weapon1.attack());
-        System.out.println("Se descarta: " + weapon1.discard());
-        System.out.println("Estado final" + weapon1.toString());
+        System.out.println("Arma creada" + weapon1.toString() + ". Ataque: " + weapon1.attack()
+         + ". Se descarta: " + weapon1.discard() + ". Estado final" + weapon1.toString());
         
         Shield shield1 = new Shield(Dice.shieldPower(), Dice.usesLeft());
-        System.out.println("Escudo creada" + weapon1.toString());
-        System.out.println("Proteccion: " + weapon1.attack());
-        System.out.println("Se descarta: " + weapon1.discard());
-        System.out.println("Estado final" + weapon1.toString());
+        System.out.println("Escudo creado" + shield1.toString() + ". Proteccion: " + shield1.protect()
+         + ". Se descarta: " + shield1.discard() + ". Estado final" + shield1.toString());
         
         for(int i = 0; i < REPETICIONES; i++){
-            
             if(Dice.resurrectPlayer()) contadorResurreccion++;
             int usos = Dice.usesLeft();
             if(Dice.discardElement(usos)) contadorDescartes++;
@@ -41,10 +36,10 @@ public class TestP1 {
         System.out.println("Prueba de " + PRUEBAS + " randoms:");
         for(int i=0; i < PRUEBAS; i++){
             
-            System.out.println("Inteligencia " + Dice.randomIntelligence() + " fuerza " + Dice.randomStrength() 
-            + " weapon reward " + Dice.weaponsReward() + " shield reward " + Dice.shieldsReward() + " health reward "
-             + Dice.healthReward() + " uses left " + Dice.usesLeft() + " weapon power " + Dice.weaponPower()
-             + " shield power " + Dice.shieldPower());
+            System.out.println("Int. " + Dice.randomIntelligence() + " St. " + Dice.randomStrength() 
+            + " WRew. " + Dice.weaponsReward() + " ShRew. " + Dice.shieldsReward() + " HRew. "
+             + Dice.healthReward() + " Uses left " + Dice.usesLeft() + " WP. " + Dice.weaponPower()
+             + " SP. " + Dice.shieldPower());
         }
     }
 }
