@@ -8,7 +8,7 @@ class Shield
   def protect
     if @uses > 0
       @uses -= 1
-      @uses
+      @protection
       else 0.0
     end
   end
