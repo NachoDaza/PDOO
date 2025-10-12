@@ -13,6 +13,6 @@ class Shield
     end
   end
   def to_s
-    "W[#{@power}, #{@uses}]"
+    "W[#{@protection}, #{@uses}]"
   end
 end
