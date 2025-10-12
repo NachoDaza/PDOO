@@ -15,4 +15,7 @@ class Weapon
   def to_s
     "W[#{@power}, #{@uses}]"
   end
+  def discard()
+    Dice.discard_element(@uses)
+  end
 end
