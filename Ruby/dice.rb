@@ -11,7 +11,6 @@ class Dice
   @@max_attack = 3
   @@max_shield = 2
   @@generator = Random.new
-  
 
   def self.random_pos(max)    #genera un numero desde 0 hasta max-1, sin parametro genera entre 0 y <1 un float
     generator.rand(max)
