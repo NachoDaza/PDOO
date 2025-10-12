@@ -1,7 +1,7 @@
-class GameState
+#Esta clase permitie, de forma muy sencilla, almacenar una representación del estado completo del juego
 
+class GameState
   attr_reader :labyrinth, :players, :monsters, :current_player, :winner, :log
-  
   def initialize(labyrinth, players, monsters, current_player, winner, log)
     @labyrinth = labyrinth
     @players = players
