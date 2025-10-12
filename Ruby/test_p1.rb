@@ -7,9 +7,9 @@ require_relative 'dice'
 require_relative 'shield'
 require_relative 'weapon'
 class TestP1
+  NORMAL_TESTS = 5
+  PROB_TESTS = 100
   def self.main
-    NORMAL_TESTS = 5
-    PROB_TESTS = 100
     puts "Orientation 1: #{Orientation::HORIZONTAL}"
     puts "Orientation 2: #{Orientation::VERTICAL}"
     puts "Direction 1: #{Directions::LEFT}"
@@ -39,7 +39,7 @@ class TestP1
     resurrect_counter = 0
     for i in 1..PROB_TESTS
       if Dice.resurrect_player
-        resurrect_counter++
+        resurrect_counter +=1
       end
     end
     puts "Resurrect counter: #{resurrect_counter}"
