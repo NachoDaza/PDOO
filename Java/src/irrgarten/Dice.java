@@ -1,0 +1,75 @@
+//Esta clase tiene la responsabilidad de tomar todas las decisiones que dependen del azar en el juego.
+
+package irrgarten;
+
+import java.util.Random;
+
+public class Dice {
+   
+    private final static int MAX_USES = 5;
+    private final static float MAX_INTELLIGENCE = 10.0f;
+    private final static float MAX_STRENGTH = 10.0f;
+    private final static float RESURRECT_PROB = 0.3f;
+    private final static int WEAPONS_REWARD = 2;
+    private final static int SHIELDS_REWARD = 3;
+    private final static int HEALTH_REWARD = 5;
+    private final static int MAX_ATTACK = 3;
+    private final static int MAX_SHIELD = 2;
+    private static Random generator = new Random();
+    
+    public static int randomPos(int max){               //sin probar
+        
+        return generator.nextInt(max);
+    }
+    public static int whoStarts(int nplayers){          //sin probar
+        
+        return generator.nextInt(nplayers);
+    }
+    public static float randomIntelligence(){
+        
+        return generator.nextFloat() * MAX_INTELLIGENCE;
+    }
+    public static float randomStrength(){
+        
+        return generator.nextFloat() * MAX_STRENGTH;
+    }
+    public static boolean resurrectPlayer(){
+        
+        return generator.nextFloat() < RESURRECT_PROB;
+    }
+    public static int weaponsReward(){
+
+        return generator.nextInt(WEAPONS_REWARD + 1);
+    }
+    public static int shieldsReward(){
+
+        return generator.nextInt(SHIELDS_REWARD + 1);
+    }
+    public static int healthReward(){
+
+        return generator.nextInt(HEALTH_REWARD + 1);
+    }
+    public static float weaponPower(){
+        
+        return generator.nextFloat() * MAX_ATTACK;
+    }
+    public static float shieldPower(){
+        
+        return generator.nextFloat() * MAX_SHIELD;
+    }
+    public static int usesLeft(){
+
+        return generator.nextInt(MAX_USES + 1);
+    }
+    public static float intensity(float competence){    //sin probar
+
+        return generator.nextFloat() * competence;
+    }
+    public static boolean discardElement(int usesLeft){
+        
+        if(usesLeft <= 0) return true;
+        if(usesLeft >= MAX_USES) return false;
+        return generator.nextFloat() < 1.0f - ((float) usesLeft / MAX_USES);
+    }
+}
+
