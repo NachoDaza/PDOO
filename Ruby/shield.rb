@@ -15,4 +15,7 @@ class Shield
   def to_s
     "W[#{@protection}, #{@uses}]"
   end
+  def discard()
+    Dice.discard_element(@uses)
+  end
 end
