@@ -4,7 +4,7 @@ package irrgarten;
 
 class GameState{
     
-    private String labyrinth;
+    private String labyrinth;                    //Atributos de instancia privados
     private String players;
     private String monsters;
     private int currentPlayer;
@@ -20,7 +20,7 @@ class GameState{
         this.winner = winner;
         this.log = log;
     }
-    public String getLabyrinth(){
+    public String getLabyrinth(){                //Metodos Getters de Java
         
         return labyrinth;
     }
