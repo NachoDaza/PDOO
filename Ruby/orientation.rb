@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-#encoding:utf-8
+# Enumerado que representa los dos tipos de desplazamientos existentes en el juego
 
 module Orientation
   VERTICAL  = :vertical

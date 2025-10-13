@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-#encoding:utf-8
+# Enumerado que representa a los dos tipos de personajes del juego
 
 module GameCharacter
   PLAYER  = :player

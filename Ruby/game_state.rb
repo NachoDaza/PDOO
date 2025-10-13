@@ -1,7 +1,8 @@
 #Esta clase permitie, de forma muy sencilla, almacenar una representación del estado completo del juego
+# Clase que devuelve un estado completo del juego
 
 class GameState
-  attr_reader :labyrinth, :players, :monsters, :current_player, :winner, :log
+  attr_reader :labyrinth, :players, :monsters, :current_player, :winner, :log     # Getters en Ruby
   def initialize(labyrinth, players, monsters, current_player, winner, log)
     @labyrinth = labyrinth
     @players = players

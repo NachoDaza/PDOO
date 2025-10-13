@@ -1,7 +1,8 @@
 # frozen_string_literal: true
+# Clase que toma las decisiones que dependen del azar en el juego
 
 class Dice
-  @@max_uses = 5
+  @@max_uses = 5                    # Atributos de clase privados
   @@max_intelligence = 10.0
   @@max_strength = 10.0
   @@resurrect_prob = 0.3
@@ -12,43 +13,43 @@ class Dice
   @@max_shield = 2
   @@generator = Random.new
 
-  def self.random_pos(max)    #genera un numero desde 0 hasta max-1, sin parametro genera entre 0 y <1 un float
-    @@generator.rand(max)
+  def self.random_pos(max)                    #genera un numero desde 0 hasta max-1
+    @@generator.rand(0...max)                 # Excluye max al poner 3 puntos
   end
-  def self.who_starts(nplayers)
-    @@generator.rand(nplayers)
+  def self.who_starts(nplayers)               # Este metodo, el anterior y el de intensity no estan probados
+    @@generator.rand(0...nplayers)
   end
-  def self.random_intelligence()
-    @@generator.rand() * @@max_intelligence      #sin incluir @@MAX_INTELLIGENCE
+  def self.random_intelligence
+    @@generator.rand * @@max_intelligence      # Genera de 0 hasta 1 (excluido) * @@MAX_INTELLIGENCE
   end
-  def self.random_strength()
-    @@generator.rand() * @@max_strength
+  def self.random_strength
+    @@generator.rand * @@max_strength
   end
-  def self.resurrect_player()
-    @@generator.rand() < 0.5                      #no se si deberia poner 0.5 o crear una variable para que no sea numero magico
+  def self.resurrect_player
+    @@generator.rand < 0.5                     # Deberia quizas poner una constante para evitar numero magico¿?
   end
-  def self.weapons_reward()
-    @@generator.rand(@@weapons_reward + 1)
+  def self.weapons_reward
+    @@generator.rand(0..@@weapons_reward)      # Genera un numero entre 0 y @@weapons_reward incluido (2 puntos)
   end
-  def self.shields_reward()
-    @@generator.rand(@@shields_reward + 1)
+  def self.shields_reward
+    @@generator.rand(0..@@shields_reward)
   end
-  def self.health_reward()
-    @@generator.rand(@@health_reward + 1)
+  def self.health_reward
+    @@generator.rand(0..@@health_reward)
   end
-  def self.weapon_power()
-    @@generator.rand() * @@max_attack
+  def self.weapon_power
+    @@generator.rand * @@max_attack
   end
-  def self.shield_power()
-    @@generator.rand() * @@max_shield
+  def self.shield_power
+    @@generator.rand * @@max_shield
   end
-  def self.uses_left()
-    @@generator.rand(@@max_uses + 1)
+  def self.uses_left
+    @@generator.rand(0..@@max_uses)
   end
   def self.intensity(competence)
-    @@generator.rand() * competence
+    @@generator.rand * competence
   end
-  def self.discard_element(uses_left)
-    @@generator.rand() >= uses_left.to_f / @@max_uses
+  def self.discard_element(uses_left)             # Para que descarte con probabilidad inv. proporcional
+    @@generator.rand >= uses_left.to_f / @@max_uses
   end
 end
