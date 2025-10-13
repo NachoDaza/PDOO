@@ -2,11 +2,11 @@
 
 package irrgarten;
 
-import java.util.Random;
+import java.util.Random;                                       //Para incluir el random
 
 public class Dice {
    
-    private final static int MAX_USES = 5;
+    private final static int MAX_USES = 5;                     //Atributos de clase privados
     private final static float MAX_INTELLIGENCE = 10.0f;
     private final static float MAX_STRENGTH = 10.0f;
     private final static float RESURRECT_PROB = 0.3f;
@@ -17,17 +17,17 @@ public class Dice {
     private final static int MAX_SHIELD = 2;
     private static Random generator = new Random();
     
-    public static int randomPos(int max){               //sin probar
+    public static int randomPos(int max){                     //sin probar
         
         return generator.nextInt(max);
     }
-    public static int whoStarts(int nplayers){          //sin probar
+    public static int whoStarts(int nplayers){                //sin probar
         
-        return generator.nextInt(nplayers);
+        return generator.nextInt(nplayers);                  //Genera un numero entero entre 0 y nplayers
     }
     public static float randomIntelligence(){
         
-        return generator.nextFloat() * MAX_INTELLIGENCE;
+        return generator.nextFloat() * MAX_INTELLIGENCE;      //Genera float entre 0 y 1 (excluye el 1) y se multiplica por MAX_INTELLIGENCE
     }
     public static float randomStrength(){
         
@@ -35,11 +35,11 @@ public class Dice {
     }
     public static boolean resurrectPlayer(){
         
-        return generator.nextFloat() < RESURRECT_PROB;
+        return generator.nextFloat() < RESURRECT_PROB;      //Genera entre 0 y 1 (excluye el 1) y si es menor que RESURRECT_PROB devuelve true
     }
     public static int weaponsReward(){
 
-        return generator.nextInt(WEAPONS_REWARD + 1);
+        return generator.nextInt(WEAPONS_REWARD + 1);      //Genera entre 0 y WEAPONS_REWARD incluido
     }
     public static int shieldsReward(){
 
@@ -69,7 +69,7 @@ public class Dice {
         
         if(usesLeft <= 0) return true;
         if(usesLeft >= MAX_USES) return false;
-        return generator.nextFloat() < 1.0f - ((float) usesLeft / MAX_USES);
+        return generator.nextFloat() < 1.0f - ((float) usesLeft / MAX_USES);         //Para la probabilidad inversamente proporcional, es decir si tiene todos los usos no descarta 
     }
 }
 
