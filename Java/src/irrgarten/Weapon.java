@@ -2,9 +2,9 @@
 
 package irrgarten;
 
-class Weapon {
+class Weapon {    
 
-    private float power;
+    private float power;                        //Atributos de instancia privados
     private int uses;
     
     Weapon(float power, int uses){
@@ -12,7 +12,7 @@ class Weapon {
         this.power = power;
         this.uses = uses;
     }
-    public float attack(){
+    public float attack(){                    //Método de instancia publico que devuelve float
         
         if(uses > 0){
             
@@ -20,13 +20,13 @@ class Weapon {
             return power;
         }else return 0.0f;
     }
-    @Override
+    @Override                                //Se usa para sobrescribir el toString
     public String toString(){
         
         return "\nW[" + power + ", " + uses + "]";
     }
-    public boolean discard(){
-        
+    public boolean discard(){                // Metodo publico que devuelve bool y usa la clase Dice
+            
         return Dice.discardElement(uses);
     }
 }
