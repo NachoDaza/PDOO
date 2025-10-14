@@ -4,8 +4,8 @@ package irrgarten;
 
 public class TestP1 {
     
-    private static final int REPETICIONES = 100, PRUEBAS = 5;                                //Para evitar numeros magicos hago constantes
-    private static int contadorResurreccion = 0, contadorDescartes = 0;                      //Contadores adicionales
+    private static final int REPETICIONES = 100, PRUEBAS = 5, USES1 = 4, USES2 = 2;          //Para evitar numeros magicos hago constantes
+    private static int contadorResurreccion = 0, contadorDescartes = 0, contadorDescartes2 = 0;    //Contadores adicionales
     
     public static void main(String[] args){
         
@@ -28,11 +28,12 @@ public class TestP1 {
         
         for(int i = 0; i < REPETICIONES; i++){                                                //Prueba de las probabilidades de la clase Dice
             if(Dice.resurrectPlayer()) contadorResurreccion++;
-            int usos = Dice.usesLeft();
-            if(Dice.discardElement(usos)) contadorDescartes++;
+            if(Dice.discardElement(USES1)) contadorDescartes++;
+            if(Dice.discardElement(USES2)) contadorDescartes2++;
         }
         System.out.println("Resurrecciones: " + contadorResurreccion + "/" + REPETICIONES);
-        System.out.println("Descartes: " + contadorDescartes + "/" + REPETICIONES);
+        System.out.println("Descartes de " + USES1 + " usos: " + contadorDescartes + "/" + REPETICIONES);
+        System.out.println("Descartes de " + USES2 + " usos: " + contadorDescartes2 + "/" + REPETICIONES);
         System.out.println("Prueba de " + PRUEBAS + " randoms:");
         for(int i=0; i < PRUEBAS; i++){                                                        //Prueba normal del random de otros metodos de la clase Dice
             
