@@ -88,13 +88,63 @@ class Player{
       + this.col + ", consecutive hits " + this.consecutiveHits + " weapons " + this.weapons
       + " , shields " + this.shields;
   }
-  public void receiveWeapon(Weapon w){                            //Metodo que se hara mas adelante
+  private void receiveWeapon(Weapon w){                            //Metodo que se hara mas adelante
 
-    return this.strength + this.sumWeapons();
+    throw new UnsupportedOperationException();
   }
-  public void receiveShield(Shield s){                            //Metodo que se hara mas adelante
+  private void receiveShield(Shield s){                            //Metodo que se hara mas adelante
 
-    return this.strength + this.sumWeapons();
+    throw new UnsupportedOperationException();
   }
+  private Weapon newWeapon(){                                      //Metodo que crea un arma llamando al random de Dice
+
+    return new Weapon(Dice.weaponPower(), Dice.usesLeft());
+  }
+  private Weapon newShield(){
+
+    return new Weapon(Dice.shieldPower(), Dice.usesLeft());        //Metodo que crea un shield llamando al random de Dice
+  }
+  private float sumWeapons(){                                      //Metodo que calcula la suma de los attack de todas las armas del array
+
+    float totalWeapons = 0.0f;
+    for(int i=0; i < this.weapons.size(); i++){
+
+      totalWeapons += this.weapons.get(i).attack();
+    }
+    return totalWeapons;
+  }
+  private float sumShields(){                                      //Metodo que calcula la suma de los protect de todas los escudos del array
+
+    float totalShields = 0.0f;
+    for(int i=0; i < this.shields.size(); i++){
+
+      totalShields += this.shields.get(i).protect();
+    }
+    return totalShields;
+  }
+  private float defensiveEnergy(){                                  //Metodo que calcula la suma de sumShield + intelligence
+
+    return this.sumShields() + this.intelligence;
+  }
+  private boolean manageHit(float received Attack){                  //Se vera mas adelante
+
+    throw new UnsupportedOperationException();
+  }
+  private void resetHits(){                                          //Hace reset de consecutive hits
+
+    this.consecutiveHits = CONSECUTIVE_HITS_INITIAL;
+  }
+  private void gotWounded(){                                          //Decrementa la salud en 1
+
+    this.health -= 1;
+  }
+  private void incConsecutiveHits(){                                  //Aumenta los hits consecutivos en 1
+
+    this.consecutiveHits += 1;
+  }
+  
+  
+  
+  
   
 }
