@@ -142,9 +142,4 @@ class Player{
 
     this.consecutiveHits += 1;
   }
-  
-  
-  
-  
-  
 }
