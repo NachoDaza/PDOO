@@ -83,7 +83,7 @@ class Player{
   @Override                                                     //Para sobrescribir el metodo
   public String toString(){
 
-    return "\nName " + this.name + " , number " + this.number + " , intelligence " + this.ingelligence 
+    return "\nName " + this.name + " , number " + this.number + " , intelligence " + this.intelligence 
       + " , strength " + this.strength + " , health " + this.health + " , pos r-c " + this.row + "," 
       + this.col + ", consecutive hits " + this.consecutiveHits + " weapons " + this.weapons
       + " , shields " + this.shields;
@@ -102,7 +102,7 @@ class Player{
   }
   private Weapon newShield(){
 
-    return new Weapon(Dice.shieldPower(), Dice.usesLeft());        //Metodo que crea un shield llamando al random de Dice
+    return new Shield(Dice.shieldPower(), Dice.usesLeft());        //Metodo que crea un shield llamando al random de Dice
   }
   private float sumWeapons(){                                      //Metodo que calcula la suma de los attack de todas las armas del array
 
@@ -126,7 +126,7 @@ class Player{
 
     return this.sumShields() + this.intelligence;
   }
-  private boolean manageHit(float received Attack){                  //Se vera mas adelante
+  private boolean manageHit(float receivedAttack){                  //Se vera mas adelante
 
     throw new UnsupportedOperationException();
   }
