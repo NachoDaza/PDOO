@@ -17,11 +17,11 @@ public class Dice {
     private final static int MAX_SHIELD = 2;
     private static Random generator = new Random();
     
-    public static int randomPos(int max){                     //sin probar
+    public static int randomPos(int max){                     
         
         return generator.nextInt(max);
     }
-    public static int whoStarts(int nplayers){                //sin probar
+    public static int whoStarts(int nplayers){                
         
         return generator.nextInt(nplayers);                  //Genera un numero entero entre 0 y nplayers
     }

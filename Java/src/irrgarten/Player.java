@@ -14,6 +14,7 @@ class Player{
   
   private ArrayList<Weapon> weapons;                 //Atributos privados (array) por la relacion con las clases Weapon y Shield
   private ArrayList<Shield> shields;
+  
   private String name;                               //Resto de atributos de instancia
   private char number;
   private float intelligence;
