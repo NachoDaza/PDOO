@@ -1,0 +1,144 @@
+
+package irrgarten;
+import java.util.ArrayList;                 //Para importar funciones de arrays
+
+public class Labyrinth {
+    
+    private static final char BLOCK_CHAR = 'X';             //Atributos de clase privados constantes
+    private static final char EMPTY_CHAR = '-';
+    private static final char MONSTER_CHAR = 'M';
+    private static final char COMBAT_CHAR = 'C';
+    private static final char EXIT_CHAR = 'E';
+    private static final int ROW = 0;
+    private static final int COL = 1;
+    
+    private int nRows;                                      //Atributos de instancia privados
+    private int nCols;
+    private int exitRow;
+    private int exitCol;
+    
+    private Monster[][] monsters;                           //Atributos que surgen de la relacion con las tablas
+    private Player[][] players;
+    private char[][] labyrinth;       
+    
+    public Labyrinth(int nRows, int nCols, int exitRow, int exitCol){           //Constructor
+        
+        this.nRows = nRows;
+        this.nCols = nCols;
+        this.exitRow = exitRow;
+        this.exitCol = exitCol;
+        this.monsters = new Monster[this.nRows][this.nCols];                    //Inicializar las matrices
+        this.players = new Player[this.nRows][this.nCols];
+        this.labyrinth = new char[this.nRows][this.nCols];
+        for(int i=0; i<this.nRows; i++){                                        //Solo preparo la matriz labyrinth, las otras son null
+            
+            for(int j=0; j<this.nCols; j++){
+                
+                labyrinth[i][j] = EMPTY_CHAR;
+            }
+        }
+    }
+    public void spreadPlayers(Player[] players){                                //Se hara mas adelante
+        
+        throw new UnsupportedOperationException();
+    }
+    public boolean haveAWinner(){                                               //Metodo que devuelve true si un player esta en exit
+        
+        return this.players[this.exitRow][this.exitCol] != null;
+    }
+  @Override                                                                     //Para sobrescribir el metodo
+    public String toString(){                                                   //Para mostrar labyrinth en pantalla
+        
+        String visualLabyrinth = "\n";
+        for(int i=0; i<this.nRows; i++){
+            
+            for(int j=0; j<this.nCols; j++){
+                visualLabyrinth += this.labyrinth[i][j];
+            }
+            visualLabyrinth += "\n";
+        } 
+        return visualLabyrinth;
+    }
+    public void addMonster(int row, int col, Monster monster){                  //Metodo para insertar monsters
+        
+        if(this.emptyPos(row, col)){
+            
+            this.labyrinth[row][col] = MONSTER_CHAR;                            
+            this.monsters[row][col] = monster;
+            monster.setPos(row,col);
+        }
+    }
+    public Monster putPlayer(Directions direction, Player player){              //Se hara mas tarde
+        
+        throw new UnsupportedOperationException();
+    }
+    public void addBlock(Orientation orientation, int startRow, int startCol, int length){          //Se hara mas tarde
+        
+        throw new UnsupportedOperationException();
+    }
+    public ArrayList<Directions>validMoves(int row, int col){                   //Se hara mas tarde
+        
+        throw new UnsupportedOperationException();
+    }
+    private boolean posOK(int row, int col){                                    //Metodo para ver si la casilla esta dentro de dim.
+        
+        if(row >= 0 && row < this.nRows && col >=0 && col < this.nCols) return true;
+        return false;
+    }
+    private boolean emptyPos(int row, int col){                                 //Metodo para ver si esta vacia la casilla
+        
+        if(this.posOK(row,col) && this.labyrinth[row][col] == EMPTY_CHAR) return true;
+        return false;
+    }
+    private boolean monsterPos(int row, int col){                               //Metodo para ver si hay un monster en la casilla
+        
+        if(this.posOK(row,col) && this.labyrinth[row][col] == MONSTER_CHAR) return true;
+        return false;
+    }
+    private boolean exitPos(int row, int col){                                  //Metodo para ver si hay casilla salida
+        
+        if(this.posOK(row,col) && this.labyrinth[row][col] == EXIT_CHAR) return true;
+        return false;
+    }
+    private boolean combatPos(int row, int col){                                //Metodo para ver si hay casilla combate
+        
+        if(this.posOK(row,col) && this.labyrinth[row][col] == COMBAT_CHAR) return true;
+        return false;
+    }
+    private boolean canStepOn(int row, int col){                                //Devuelve true si se puede avanzar
+        
+        if(this.emptyPos(row,col) || this.exitPos(row,col) || this.monsterPos(row,col)) return true;
+        return false;
+    }
+    private void updateOldPos(int row, int col){                                //Actualiza casilla tras paso de jugador
+        
+        if(this.posOK(row,col)){
+            
+            if(this.combatPos(row,col)) this.labyrinth[row][col] = MONSTER_CHAR;
+            else this.labyrinth[row][col] = EMPTY_CHAR;
+        }
+    }
+    private int[] dir2Pos(int row, int col, Directions direction){              //Metodo para ver a que casilla se avanzaria
+                                                                                //Pone que no hay que comprobar casillas fuera rango
+        if(direction == Directions.DOWN) return new int[] {row+1,col};
+        if(direction == Directions.UP) return new int[] {row-1,col};
+        if(direction == Directions.LEFT) return new int[] {row,col-1};
+        if(direction == Directions.RIGHT) return new int[] {row,col+1};
+        return new int[] {row,col};                                             //Por si no es direccion valida
+    }
+    private int[] randomEmptyPos(){                                             //Genera con Dice pos y col random hasta que 
+                                                                                // dicha casilla este vacia
+        int row, col;
+        do{
+            row = Dice.randomPos(this.nRows);
+            col = Dice.randomPos(this.nCols);
+        }while(!this.emptyPos(row,col));
+        
+        return new int[] {row,col};
+    }
+    private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player){       //Se hara mas adelante
+        
+        throw new UnsupportedOperationException();
+    }
+}
+

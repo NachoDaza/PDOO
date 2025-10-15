@@ -74,7 +74,7 @@ class Player{
   }
   public boolean defend(float receivedAttack){
 
-    return this.manageHit();
+    return this.manageHit(receivedAttack);
   }
   public void receiveReward(){                                    //Metodo que se hara mas adelante
 
@@ -100,7 +100,7 @@ class Player{
 
     return new Weapon(Dice.weaponPower(), Dice.usesLeft());
   }
-  private Weapon newShield(){
+  private Shield newShield(){
 
     return new Shield(Dice.shieldPower(), Dice.usesLeft());        //Metodo que crea un shield llamando al random de Dice
   }
