@@ -25,11 +25,11 @@ module Irrgarten
 
     end
     def have_a_winner                                                         #Metodo para ver si hay winner
-      @players[@exit_row][@exit_col] != nill                                  #Como null en java es nill en ruby
+      @players[@exit_row][@exit_col] != nil                                  #Como null en java es nill en ruby
     end
     def to_s                                                                  #Para mostrar por pantalla el labyrinth
       visual_labyrinth = "\n"
-      @labyrinth.each_index do |row|                                   #Para todas las row... hacer
+      @labyrinth.each do |row|                                   #Para todas las row... hacer
         row.each do |cell|                                                    #Para todas las col de las row hacer cell
           visual_labyrinth += cell.to_s
         end
