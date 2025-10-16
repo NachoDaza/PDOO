@@ -5,7 +5,7 @@ import java.util.ArrayList;
 public class Game {
     
     private static final int MAX_ROUNDS = 10;                                   //Atributo de clase privado y constante
-    private static final int N_ROWS = 8;                                        //Constantes para el tamanio del laberinto
+    private static final int N_ROWS = 8;                                        //Constantes que he puesto yo 
     private static final int N_COLS = 8;
     private static final int N_MONSTERS = 8;
     private static final int N_BLOCKS = 16;
@@ -59,7 +59,7 @@ public class Game {
             this.labyrinth.addMonster(Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), monster);
             this.monsters.add(monster);
         }
-        for(int i=0; i<N_BLOCKS; i++){                                          //Esto cuidado, no esta bien
+        for(int i=0; i<N_BLOCKS; i++){                                          //Esto cuidado, yo me invento MAX_LENGTH y Orientation
         
             this.labyrinth.addBlock(Orientation.HORIZONTAL, Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), Dice.randomPos(MAX_LENGTH));
             this.labyrinth.addBlock(Orientation.VERTICAL, Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), Dice.randomPos(MAX_LENGTH));
@@ -67,8 +67,8 @@ public class Game {
     }
     private void nextPlayer(){                                                  //Para pasar de jugador
         
-        this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.size();      //Para tener en cuenta el modulo (vuelta)
-        this.currentPlayer = this.players.get(this.currentPlayerIndex);                     //Obtengo el jugador y actualizo
+        this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.size();      
+        this.currentPlayer = this.players.get(this.currentPlayerIndex);                    
     }
     private Directions actualDirection(Directions preferredDirection){          //Se hace despues
         

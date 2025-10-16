@@ -46,7 +46,7 @@ public class Labyrinth {
         
         return this.players[this.exitRow][this.exitCol] != null;
     }
-  @Override                                                                     //Para sobrescribir el metodo
+    @Override                                                                     //Para sobrescribir el metodo
     public String toString(){                                                   //Para mostrar labyrinth en pantalla
         
         String visualLabyrinth = "\n";

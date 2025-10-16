@@ -37,10 +37,10 @@ public class TestP1 {
         System.out.println("Prueba de " + PRUEBAS + " randoms:");
         for(int i=0; i < PRUEBAS; i++){                                                        //Prueba normal del random de otros metodos de la clase Dice
             
-            System.out.println("Int. " + Dice.randomIntelligence() + " St. " + Dice.randomStrength() 
-            + " WRew. " + Dice.weaponsReward() + " ShRew. " + Dice.shieldsReward() + " HRew. "
-             + Dice.healthReward() + " Uses left " + Dice.usesLeft() + " WP. " + Dice.weaponPower()
-             + " SP. " + Dice.shieldPower());
+            System.out.println("Int. " + Dice.randomIntelligence() + "    St. " + Dice.randomStrength() 
+            + "    WRew. " + Dice.weaponsReward() + "    ShRew. " + Dice.shieldsReward() + "    HRew. "
+             + Dice.healthReward() + "    Uses left " + Dice.usesLeft() + "    WP. " + Dice.weaponPower()
+             + "    SP. " + Dice.shieldPower());
         }
     }
 }
