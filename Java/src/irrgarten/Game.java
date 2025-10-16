@@ -61,8 +61,8 @@ public class Game {
         }
         for(int i=0; i<N_BLOCKS; i++){                                          //Esto cuidado, yo me invento MAX_LENGTH y Orientation
         
-            this.labyrinth.addBlock(Orientation.HORIZONTAL, Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), Dice.randomPos(MAX_LENGTH));
-            this.labyrinth.addBlock(Orientation.VERTICAL, Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), Dice.randomPos(MAX_LENGTH));
+            this.labyrinth.addBlock(Orientation.HORIZONTAL, Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), MAX_LENGTH);
+            this.labyrinth.addBlock(Orientation.VERTICAL, Dice.randomPos(N_ROWS), Dice.randomPos(N_COLS), MAX_LENGTH);
         }
     }
     private void nextPlayer(){                                                  //Para pasar de jugador
