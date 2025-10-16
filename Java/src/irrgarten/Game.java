@@ -110,8 +110,8 @@ public class Game {
         
         this.log += "Player moved to an empty cell or could not move\n";
     }
-    private void logRounds(int rounds, int max){                                //Indica se ha alcanzado numero max de rondas combate
+    private void logRounds(int rounds, int max){                                //Indica se han completado n rondas del combate
         
-        this.log += "Max combat rounds reached\n";
+        this.log += "Completed " + rounds + "/" + max " combat rounds\n";
     }
 }                                                                               
