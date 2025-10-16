@@ -112,6 +112,6 @@ public class Game {
     }
     private void logRounds(int rounds, int max){                                //Indica se han completado n rondas del combate
         
-        this.log += "Completed " + rounds + "/" + max " combat rounds\n";
+        this.log += "Completed " + rounds + "/" + max + " combat rounds\n";
     }
 }                                                                               
