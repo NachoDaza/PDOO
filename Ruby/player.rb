@@ -37,8 +37,11 @@ module Irrgarten
     def dead                                                      #Metodo para ver si un jugador esta muerto
       @health <= 0
     end
-    def move(direction, valid_moves)                              #Se hara mas adelante
-
+    def move(direction, valid_moves)                              #Asigna una direccion valida si la que dio el jugador no es valida
+      if !valid_moves.include(direction) && !valid_moves.empty
+        valid_moves[0]
+      end
+      direction
     end
     def attack                                                    #Metodo para devolver suma de fuerza armas + fuerza jugador
       @strength + sum_weapons
@@ -46,18 +49,39 @@ module Irrgarten
     def defend(received_attack)                                   #Metodo que delega en manage_hit
       manage_hit(received_attack)
     end
-    def receive_reward                                            #Se hara mas adelante
-
+    def receive_reward                                            #Metodo que recibe rewards basado en Dice
+      w_reward = Dice.weapons_reward
+      s_reward = Dice.shields_reward
+      (1..w_reward).each do
+        wnew = new_weapon
+        receive_weapon(wnew)
+      end
+      (1..s_reward).each do
+        snew = new_shield
+        receive_shield(snew)
+      end
+      extra_health = Dice.health_reward
+      @health += extra_health
     end
     def to_s                                                      #Metodo para mostrar objeto + info
       "\nName #{@name}, number #{@number}, intelligence #{@intelligence}, strength #{@strength}, health #{@health}, pos(r-c) #{@row}-#{@col}, consecutive hits #{@consecutive_hits}, weapons #{@weapons}, shields #{@shields}."
     end
     private                                                       #Metodos a partir de aqui privados
-    def receive_weapon(w)                                         #Se hara mas adelante
-
+    def receive_weapon(w)                                         #Metodo que agrega un arma y quizas quita alguna
+      @weapons.delete_if do |weapon|                         #Recorre y elimina los que salgan true
+        weapon.discard
+      end
+      if @weapons.size < @@max_weapons                             #Si no esta lleno mete la nueva arma
+        @weapons.push(w)
+      end
     end
-    def receive_shield(shield)                                    #Se hara mas adelante
-
+    def receive_shield(shield)                                    #Metodo que agrega un escudo y quizas quita alguno
+      @shields.delete_if do |shield|
+        shield.discard
+      end
+      if @shields.size < @@max_shields
+        @shields.push(shield)
+      end
     end
     def new_weapon                                                #Metodo para crear arma delegando en weapon
       Weapon.new(Dice.weapon_power, Dice.uses_left)
@@ -82,8 +106,19 @@ module Irrgarten
     def defensive_energy                                          #Metodo que devuelve la suma de los escudos + intelligence player
       sum_shields + @intelligence
     end
-    def manage_hit(received_attack)                               #Se hara mas adelante
-
+    def manage_hit(received_attack)                               #Metodo para cuando se recive ataque
+      defense = defensive_energy
+      if defense < received_attack                                #Si supera la defensa se recive dmg y aumentan hits consecutivos
+        got_wounded
+        inc_consecutive_hits
+      else                                                        #Si no se supera defensa se resetean hits consecutivos
+        reset_hits
+      end
+      if @consecutive_hits == @@hits_2_lose || dead               #Si esta muerto el player o se supera max hits consecutivos...
+        reset_hits
+        return true
+      end
+      false
     end
     def reset_hits                                                #Metodo que resetea los hits consecutivos
       @consecutive_hits = @@consecutive_hits_initial

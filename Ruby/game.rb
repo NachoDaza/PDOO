@@ -30,8 +30,29 @@ module Irrgarten
     def finished                                              #Metodo que delega en dice para ver si hay winner
       @labyrinth.have_a_winner
     end
-    def next_step(preferred_direction)                        #Se hace mas tarde
-
+    def next_step(preferred_direction)                        #Metodo para avanzar jugador, devuelve false si no ha acabado el juego
+      @log = ""                                               #Se resetea el mensaje
+      dead = @current_player.dead
+      if !dead
+        direction = actual_direction(preferred_direction)     #Direccion a seguir
+        if direction != preferred_direction
+          log_player_no_orders                                #Si no es la dada se informa
+        end
+        monster = @labyrinth.put_player(direction,@current_player)      #Avanza el player
+        if monster == nil                                               #Si no hay monster..
+          log_no_monster
+        else
+          winner = combat(monster)                                      #Si hay monster hay combate
+          manage_reward(winner)                                         #Reward post combate
+        end
+      else                                                              #Si player esta muerto se procede con inento de resurreccion
+        manage_resurrection
+      end
+      end_game = finished
+      unless end_game                                                   #Si no hay winner se sigue el juego
+        next_player
+      end
+      end_game
     end
     def game_state                                            #Crea un game state
       GameState.new(@labyrinth.to_s, @players.to_s, @monsters.to_s, @players.size, finished, @log)
@@ -51,17 +72,47 @@ module Irrgarten
       @current_player_index = (@current_player_index + 1) % @players.size
       @current_player = @players[@current_player_index]
     end
-    def actual_direction(preferred_direction)                   #Se hace despues
-
+    def actual_direction(preferred_direction)                   #Metodo que a partir de la direccion preferida da la direccion a seguir al jugador
+      current_row = @current_player.row
+      current_col = @current_player.col
+      valid_moves = @labyrinth.valid_moves(current_row, current_col)
+      @current_player.move(preferred_direction, valid_moves)
     end
-    def combat(monster)                                         #Se hace despues
-
+    def combat(monster)                                         #Combate entre monster y jugador (empieza player)
+      rounds = 0
+      winner = GameCharacter::PLAYER                            #Predispone winner player
+      player_attack = @current_player.attack                    #Obtiene player attack
+      lose = monster.defend(player_attack)                      #Devuelve false y actualiza salud monster si se puede defender
+      while !lose && rounds < @@max_rounds                      #Mientras ninguno muera...
+        winner = GameCharacter::MONSTER                         #Ahora ataca monster
+        rounds +=1
+        monster_attack = monster.attack
+        lose = @current_player.defend(monster_attack)
+        unless lose                                             #Si player sobrevive ataca el ahora
+          player_attack = @current_player.attack
+          winner = GameCharacter::PLAYER
+          lose = monster.defend(player_attack)
+        end
+      end
+      log_rounds(rounds,@@max_rounds)
+      winner
     end
-    def manage_reward(winner)                                   #Se hace despues
-
+    def manage_reward(winner)                                   #Metodo que controla el recibir recompensa y carga mensajes post combate
+      if winner == GameCharacter::PLAYER
+        @current_player.receive_reward
+        log_player_won
+      else
+        log_monster_won
+      end
     end
-    def manage_resurrection                                     #Se hace despues
-
+    def manage_resurrection                                     #Metodo para ver si un jugador resucita
+      resurrect = Dice.resurrect_player
+      if resurrect
+        @current_player.resurrect
+        log_resurrected
+      else
+        log_player_skip_turn
+      end
     end
     def log_player_won                                  #Indica que el jugador gano
       @log += "Player won\n"

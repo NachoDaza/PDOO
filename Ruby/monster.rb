@@ -20,8 +20,16 @@ module Irrgarten
     def attack                                                      #Metodo que delega en Dice
       Dice.intensity(@strength)
     end
-    def defend(received_attack)                                     #Metodo aun por implementar
-
+    def defend(received_attack)                                     #Metodo que defiende un monster si esta vivo
+      is_dead = dead
+      unless is_dead                                                #Es lo mismo que if !is_dead
+        defensive_energy = Dice.intensity(@intelligence)
+        if defensive_energy < received_attack
+          got_wounded
+          is_dead = dead
+        end
+      end
+      is_dead
     end
     def set_pos(row, col)                                           #Metodo setter de fila y columna
       @row = row
