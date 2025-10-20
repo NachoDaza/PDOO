@@ -56,7 +56,7 @@ class Player{
 
     return this.number;
   }
-  public void setPos(int row, int col){                        //Metodo modificador de la fila y columna
+  public void setPos(int row, int col){                         //Metodo modificador de la fila y columna
 
     this.row = row;
     this.col = col;
@@ -65,11 +65,18 @@ class Player{
 
     return this.health <= 0;
   }
-  public Directions move(Directions direction, ArrayList<Directions> validMoves){              //Metodo que se hara mas adelante
+  public Directions move(Directions direction, ArrayList<Directions> validMoves){              //Metodo que devuelve direccion a mover
 
-    throw new UnsupportedOperationException();
+    int size = validMoves.size();
+    boolean contained = validMoves.contains(direction);                                        //Si no contiene la direccion y size>0
+    if(size > 0 && !contained){
+        
+        Directions firstElement = validMoves.get(0);                                           //Se devuelve la primera valida
+        return firstElement;
+    }
+    return direction;                                                                          //Sino mantiene la dada
   }
-  public float attack(){                                        //Devuelve la fuerza + la suma de la fuerza de sus armas
+  public float attack(){                                         //Devuelve la fuerza + la suma de la fuerza de sus armas
 
     return this.strength + this.sumWeapons();
   }
@@ -77,9 +84,22 @@ class Player{
 
     return this.manageHit(receivedAttack);
   }
-  public void receiveReward(){                                    //Metodo que se hara mas adelante
+  public void receiveReward(){                                    //Metodo que recibe reward basado en Dice
 
-    throw new UnsupportedOperationException();
+    int wReward = Dice.weaponsReward();
+    int sReward = Dice.shieldsReward();
+    for(int i=1; i<=wReward; i++){
+        
+        Weapon wnew = newWeapon();
+        receiveWeapon(wnew);
+    }
+    for(int i=1; i<=sReward; i++){
+        
+        Shield snew = newShield();
+        receiveShield(snew);
+    }
+    int extraHealth = Dice.healthReward();
+    this.health += extraHealth;
   }
   @Override                                                     //Para sobrescribir el metodo
   public String toString(){
@@ -89,13 +109,31 @@ class Player{
       + this.col + ", consecutive hits " + this.consecutiveHits + " weapons " + this.weapons
       + " , shields " + this.shields;
   }
-  private void receiveWeapon(Weapon w){                            //Metodo que se hara mas adelante
+  private void receiveWeapon(Weapon w){                            //Metodo que agrega arma y quizas descarta las otras
 
-    throw new UnsupportedOperationException();
+    for(int i=this.weapons.size()-1; i >=0; i--){                  //Se recorre el array de weapons y se ve si se descartan
+        
+        Weapon wi = this.weapons.get(i);                           //Se recorre de atras hacia alante porque sino falla (se saltan)
+        if(wi.discard()){
+            
+            this.weapons.remove(i);                               //Se descartan las que salgan que si
+        }
+    }
+    int size = this.weapons.size();                                //Si no supera el tamaño del array se agrega el arma
+    if(size < MAX_WEAPONS) this.weapons.add(w);
   }
-  private void receiveShield(Shield s){                            //Metodo que se hara mas adelante
+  private void receiveShield(Shield s){                            //Metodo que agrega escudo y quizas descarta los otros
 
-    throw new UnsupportedOperationException();
+    for(int i=this.shields.size()-1; i >= 0; i--){
+        
+        Shield si = this.shields.get(i);
+        if(si.discard()){
+            
+            this.shields.remove(i);
+        }
+    }
+    int size = this.shields.size();
+    if(size < MAX_SHIELDS) this.shields.add(s);
   }
   private Weapon newWeapon(){                                      //Metodo que crea un arma llamando al random de Dice
 
@@ -127,9 +165,20 @@ class Player{
 
     return this.sumShields() + this.intelligence;
   }
-  private boolean manageHit(float receivedAttack){                  //Se vera mas adelante
+  private boolean manageHit(float receivedAttack){                  //Metodo para cuando se recibe dmg
 
-    throw new UnsupportedOperationException();
+    float defense = defensiveEnergy();                          
+    if(defense < receivedAttack){                                   //Si supera la defensa se recibe daño y se incrementan hits cons.
+        
+        gotWounded();
+        incConsecutiveHits();
+    }else resetHits();                                              //Si se defiende se resetean hits consecutivos
+    if(this.consecutiveHits == HITS2LOSE || dead()){                //Si esta muerto o se supera maximo hits consecutivos...
+        
+        resetHits();
+        return true;
+    }
+    return false;
   }
   private void resetHits(){                                          //Hace reset de consecutive hits
 
