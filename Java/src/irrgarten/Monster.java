@@ -29,9 +29,19 @@ class Monster {
         
         return Dice.intensity(this.strength);               //Metodo publico que llama a un metodo de Dice (publico)
     }
-    public boolean defend(float receivedAttack){            //Este metodo se hara en la siguiente practica
+    public boolean defend(float receivedAttack){            //Metodo que recibe un ataque en un monster si esta vivo, false si sobrevive
         
-        throw new UnsupportedOperationException();
+        boolean isDead = dead();
+        if(!isDead){
+            
+            float defensiveEnergy = Dice.intensity(this.intelligence);
+            if(defensiveEnergy < receivedAttack){
+                
+                gotWounded();
+                isDead = dead();
+            }
+        }
+        return isDead;
     }
     public void setPos(int row, int col){                   //Modificador unico de row/col
         

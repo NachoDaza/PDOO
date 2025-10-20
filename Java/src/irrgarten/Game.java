@@ -41,9 +41,27 @@ public class Game {
         
         return this.labyrinth.haveAWinner();
     }
-    public boolean nextStep(Directions preferredDirection){                     //Mas adelante se hara
+    public boolean nextStep(Directions preferredDirection){                     //Metodo para avanzar al jugador y devuelve false si no ha acabado
         
-        throw new UnsupportedOperationException();
+        this.log = "";                                                          //Se resetea el mensaje
+        boolean dead = this.currentPlayer.dead();
+        if(!dead){
+            
+            Directions direction = actualDirection(preferredDirection);         //Se obtiene direccion a seguir
+            if(direction != preferredDirection) logPlayerNoOrders();            //Si no es la misma manda mensaje
+            Monster monster = this.labyrinth.putPlayer(direction,this.currentPlayer);       //Se mueve jugador
+            if(monster == null) logNoMonster();                                             //Si no hay monster
+            else{
+                
+                GameCharacter winner = combat(monster);                                     //Combate
+                manageReward(winner);                                                       //Recompensa
+            }
+        }else{
+            manageResurrection();                                               //Si esta muerto se mira resucitar
+        }
+        boolean endGame = finished();                                           //Ver si el juego ha terminado
+        if(!endGame) nextPlayer();                                              //Si no ha acabado se pasa al siguiente jugador
+        return endGame;
     }
     public GameState getGameState(){                                            //Crea instancia GameState con toda la info
         
@@ -70,21 +88,52 @@ public class Game {
         this.currentPlayerIndex = (this.currentPlayerIndex + 1) % this.players.size();      
         this.currentPlayer = this.players.get(this.currentPlayerIndex);                    
     }
-    private Directions actualDirection(Directions preferredDirection){          //Se hace despues
+    private Directions actualDirection(Directions preferredDirection){          //Metodo que segun pos jugador actual devuelve direcc.
         
-        throw new UnsupportedOperationException();
+        int currentRow = this.currentPlayer.getRow();
+        int currentCol = this.currentPlayer.getCol();
+        ArrayList<Directions> validMoves = this.labyrinth.validMoves(currentRow, currentCol);
+        Directions output = this.currentPlayer.move(preferredDirection, validMoves);
+        return output;
     }
-    private GameCharacter combat(Monster monster){                              //Se hace despues
-        
-        throw new UnsupportedOperationException();
+    private GameCharacter combat(Monster monster){                              //Combate entre monster y player (player starts)
+    
+        int rounds = 0;
+        GameCharacter winner = GameCharacter.PLAYER;                            //Predispone ganador player
+        float playerAttack = this.currentPlayer.attack();                       //Obtiene player attack
+        boolean lose = monster.defend(playerAttack);                            //Es false si sobrevive y se reduce su salud
+        while(!lose && rounds < MAX_ROUNDS){                                    //Mientras alguno sobreviva (lose = false)
+            
+            winner = GameCharacter.MONSTER;                                     //Ahora ataca monster
+            rounds++;
+            float monsterAttack = monster.attack();
+            lose = this.currentPlayer.defend(monsterAttack);
+            if(!lose){
+                
+                playerAttack = this.currentPlayer.attack();                     //Esto no se porque se calcula siempre si no cambia... (el monster si)
+                winner = GameCharacter.PLAYER;
+                lose = monster.defend(playerAttack);
+            }
+        }
+        logRounds(rounds, MAX_ROUNDS);                                          
+        return winner;
     }
-    private void manageReward(GameCharacter winner){                            //Se hace despues
+    private void manageReward(GameCharacter winner){                            //Metodo que controla la recompensa y mensajes tras combate
         
-        throw new UnsupportedOperationException();
+        if(winner == GameCharacter.PLAYER){
+            
+            this.currentPlayer.receiveReward();
+            logPlayerWon();
+        }else logMonsterWon();
     }
-    private void manageResurrection(){                                          //Se hace despues
+    private void manageResurrection(){                                          //Metodo para ver si un jugador resucita
         
-        throw new UnsupportedOperationException();
+        boolean resurrect = Dice.resurrectPlayer();                             //Delega en Dice
+        if(resurrect){
+            
+            this.currentPlayer.resurrect();
+            logResurrected();
+        }else logPlayerSkipTurn();
     }
     private void logPlayerWon(){                                                //Indica que el jugador gano
         
