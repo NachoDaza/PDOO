@@ -11,6 +11,7 @@ public class Labyrinth {
     private static final char EXIT_CHAR = 'E';
     private static final int ROW = 0;
     private static final int COL = 1;
+    private static final int PUT_PLAYER_OLD = -1;
     
     private int nRows;                                      //Atributos de instancia privados
     private int nCols;
@@ -38,9 +39,13 @@ public class Labyrinth {
             }
         }
     }
-    public void spreadPlayers(Player[] players){                                //Se hara mas adelante
+    public void spreadPlayers(Player[] players){                                //Recorre players y pone 2D
         
-        throw new UnsupportedOperationException();
+        for(int i=0; i<players.length; i++){
+            
+            int[] pos = randomEmptyPos();
+            putPlayer2D(PUT_PLAYER_OLD, PUT_PLAYER_OLD, pos[ROW], pos[COL], players[i]);    //Esto devuelve un monster, que hago con el¿?
+        }
     }
     public boolean haveAWinner(){                                               //Metodo que devuelve true si un player esta en exit
         
@@ -68,9 +73,13 @@ public class Labyrinth {
             monster.setPos(row,col);
         }
     }
-    public Monster putPlayer(Directions direction, Player player){              //Se hara mas tarde
-        
-        throw new UnsupportedOperationException();
+    public Monster putPlayer(Directions direction, Player player){              //Metodo que mueve el player y devuelve monster
+           
+        int oldRow = player.getRow();
+        int oldCol = player.getCol();
+        int[] newPos = dir2Pos(oldRow, oldCol, direction);
+        Monster monster = putPlayer2D(oldRow, oldCol, newPos[ROW], newPos[COL], player);
+        return monster;
     }
     public void addBlock(Orientation orientation, int startRow, int startCol, int length){          //Agrega bloque al laberinto
         
@@ -88,9 +97,14 @@ public class Labyrinth {
             col +=incCol;
         }
     }
-    public ArrayList<Directions>validMoves(int row, int col){                   //Se hara mas tarde
+    public ArrayList<Directions>validMoves(int row, int col){                   //Devuelve arraylist con direcciones validas
         
-        throw new UnsupportedOperationException();
+        ArrayList<Directions> output = new ArrayList<>();
+        if(canStepOn(row+1, col)) output.add(Directions.DOWN);
+        if(canStepOn(row-1, col)) output.add(Directions.UP);
+        if(canStepOn(row, col+1)) output.add(Directions.RIGHT);
+        if(canStepOn(row, col-1)) output.add(Directions.LEFT);
+        return output;
     }
     private void set(int row, int col, char c){                                 //Metodo setter para labyrinth
         
