@@ -1,0 +1,71 @@
+<html>
+<head>
+<title>test_p1.rb</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #808080; font-style: italic;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #cf8e6d;}
+.s5 { color: #fefff9;}
+.s6 { color: #74a4c8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+test_p1.rb</font>
+</center></td></tr></table>
+<pre><span class="s0">#Test de la practica 1</span>
+
+<span class="s2">require_relative </span><span class="s3">'directions'                       </span><span class="s0"># Para incluir los modulos/clases</span>
+<span class="s2">require_relative </span><span class="s3">'orientation'</span>
+<span class="s2">require_relative </span><span class="s3">'game_character'</span>
+<span class="s2">require_relative </span><span class="s3">'dice'</span>
+<span class="s2">require_relative </span><span class="s3">'shield'</span>
+<span class="s2">require_relative </span><span class="s3">'weapon'</span>
+<span class="s4">class </span><span class="s5">TestP1</span>
+  <span class="s5">NORMAL_TESTS </span><span class="s2">= </span><span class="s6">5                                  </span><span class="s0"># Constantes para evitar numeros magicos en bucles</span>
+  <span class="s5">PROB_TESTS </span><span class="s2">= </span><span class="s6">100</span>
+  <span class="s4">def self</span><span class="s2">.main</span>
+    <span class="s2">puts </span><span class="s3">&quot;Orientation 1: </span><span class="s2">#{</span><span class="s5">Orientation</span><span class="s2">::</span><span class="s5">HORIZONTAL</span><span class="s2">}</span><span class="s3">&quot;          </span><span class="s0"># Test de enums</span>
+    <span class="s2">puts </span><span class="s3">&quot;Orientation 2: </span><span class="s2">#{</span><span class="s5">Orientation</span><span class="s2">::</span><span class="s5">VERTICAL</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Direction 1: </span><span class="s2">#{</span><span class="s5">Directions</span><span class="s2">::</span><span class="s5">LEFT</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Direction 2: </span><span class="s2">#{</span><span class="s5">Directions</span><span class="s2">::</span><span class="s5">RIGHT</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Direction 3: </span><span class="s2">#{</span><span class="s5">Directions</span><span class="s2">::</span><span class="s5">UP</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Direction 4: </span><span class="s2">#{</span><span class="s5">Directions</span><span class="s2">::</span><span class="s5">DOWN</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Game Character 1: </span><span class="s2">#{</span><span class="s5">GameCharacter</span><span class="s2">::</span><span class="s5">PLAYER</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Game Character 2: </span><span class="s2">#{</span><span class="s5">GameCharacter</span><span class="s2">::</span><span class="s5">MONSTER</span><span class="s2">}</span><span class="s3">&quot;</span>
+    <span class="s2">weapon = </span><span class="s5">Weapon</span><span class="s2">.new(</span><span class="s5">Dice</span><span class="s2">.weapon_power, </span><span class="s5">Dice</span><span class="s2">.uses_left)      </span><span class="s0"># Test de weapon y algunos metodos de Dice</span>
+    <span class="s2">puts </span><span class="s3">&quot;Weapon: </span><span class="s2">#{weapon}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Weapon discard 1: </span><span class="s2">#{weapon.discard}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Weapon attack 1: </span><span class="s2">#{weapon.attack}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Weapon attack 2: </span><span class="s2">#{weapon.attack}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Weapon discard 2: </span><span class="s2">#{weapon.discard}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Final weapon status: </span><span class="s2">#{weapon}</span><span class="s3">&quot;</span>
+    <span class="s2">shield = </span><span class="s5">Shield</span><span class="s2">.new(</span><span class="s5">Dice</span><span class="s2">.shield_power, </span><span class="s5">Dice</span><span class="s2">.uses_left)      </span><span class="s0"># Test de shield y algunos metodos de Dice</span>
+    <span class="s2">puts </span><span class="s3">&quot;Shield: </span><span class="s2">#{shield}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Shield discard 1: </span><span class="s2">#{shield.discard}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Shield protect 1: </span><span class="s2">#{shield.protect}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Shield protect 2: </span><span class="s2">#{shield.protect}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Shield discard 2: </span><span class="s2">#{shield.discard}</span><span class="s3">&quot;</span>
+    <span class="s2">puts </span><span class="s3">&quot;Final shield status: </span><span class="s2">#{shield}</span><span class="s3">&quot;</span>
+    <span class="s5">NORMAL_TESTS</span><span class="s2">.times </span><span class="s4">do                                   </span><span class="s0"># Tests de valores random de Dice, se hace NORMAL_TEST veces</span>
+      <span class="s2">puts </span><span class="s3">&quot;Random Int. </span><span class="s2">#{</span><span class="s5">Dice</span><span class="s2">.random_intelligence} </span><span class="s3">Random St. </span><span class="s2">#{</span><span class="s5">Dice</span><span class="s2">.random_strength}</span><span class="s3">&quot;</span>
+      <span class="s2">puts </span><span class="s3">&quot;Weapon, Shield, Health Reward: </span><span class="s2">#{</span><span class="s5">Dice</span><span class="s2">.weapons_reward}     #{</span><span class="s5">Dice</span><span class="s2">.shields_reward}     #{</span><span class="s5">Dice</span><span class="s2">.health_reward}</span><span class="s3">&quot;</span>
+    <span class="s4">end</span>
+    <span class="s2">resurrect_counter = </span><span class="s6">0</span>
+    <span class="s5">PROB_TESTS</span><span class="s2">.times </span><span class="s4">do                                     </span><span class="s0"># Test de probabilidades de Dice, se hace PROB_TEST veces</span>
+      <span class="s4">if </span><span class="s5">Dice</span><span class="s2">.resurrect_player</span>
+        <span class="s2">resurrect_counter +=</span><span class="s6">1</span>
+      <span class="s4">end</span>
+    <span class="s4">end</span>
+    <span class="s2">puts </span><span class="s3">&quot;Resurrect counter: </span><span class="s2">#{resurrect_counter}</span><span class="s3">&quot;</span>
+  <span class="s4">end</span>
+<span class="s4">end</span>
+<span class="s5">TestP1</span><span class="s2">.main                                                 </span><span class="s0"># Ejecuta el main</span>
+</pre>
+</body>
+</html>

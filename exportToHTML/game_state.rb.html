@@ -1,0 +1,37 @@
+<html>
+<head>
+<title>game_state.rb</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #808080; font-style: italic;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #fefff9;}
+.s4 { color: #bcbec4;}
+.s5 { color: #89a6af;}
+.s6 { color: #c77dbb;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+game_state.rb</font>
+</center></td></tr></table>
+<pre><span class="s0">#Esta clase permitie, de forma muy sencilla, almacenar una representación del estado completo del juego</span>
+<span class="s0"># Clase que devuelve un estado completo del juego</span>
+
+<span class="s2">class </span><span class="s3">GameState</span>
+  <span class="s4">attr_reader </span><span class="s5">:labyrinth</span><span class="s4">, </span><span class="s5">:players</span><span class="s4">, </span><span class="s5">:monsters</span><span class="s4">, </span><span class="s5">:current_player</span><span class="s4">, </span><span class="s5">:winner</span><span class="s4">, </span><span class="s5">:log     </span><span class="s0"># Getters en Ruby</span>
+  <span class="s2">def </span><span class="s4">initialize(labyrinth, players, monsters, current_player, winner, log)</span>
+    <span class="s6">@labyrinth </span><span class="s4">= labyrinth</span>
+    <span class="s6">@players </span><span class="s4">= players</span>
+    <span class="s6">@monsters </span><span class="s4">= monsters</span>
+    <span class="s6">@current_player </span><span class="s4">= current_player</span>
+    <span class="s6">@winner </span><span class="s4">= winner</span>
+    <span class="s6">@log </span><span class="s4">= log</span>
+  <span class="s2">end</span>
+<span class="s2">end</span>
+</pre>
+</body>
+</html>

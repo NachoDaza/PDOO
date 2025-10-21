@@ -1,0 +1,78 @@
+<html>
+<head>
+<title>dice.rb</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #808080; font-style: italic;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #fefff9;}
+.s4 { color: #c77dbb; font-style: italic;}
+.s5 { color: #bcbec4;}
+.s6 { color: #74a4c8;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+dice.rb</font>
+</center></td></tr></table>
+<pre><span class="s0"># frozen_string_literal: true</span>
+<span class="s0"># Clase que toma las decisiones que dependen del azar en el juego</span>
+
+<span class="s2">class </span><span class="s3">Dice</span>
+  <span class="s4">@@max_uses </span><span class="s5">= </span><span class="s6">5                    </span><span class="s0"># Atributos de clase privados</span>
+  <span class="s4">@@max_intelligence </span><span class="s5">= </span><span class="s6">10.0</span>
+  <span class="s4">@@max_strength </span><span class="s5">= </span><span class="s6">10.0</span>
+  <span class="s4">@@resurrect_prob </span><span class="s5">= </span><span class="s6">0.3</span>
+  <span class="s4">@@weapons_reward </span><span class="s5">= </span><span class="s6">2</span>
+  <span class="s4">@@shields_reward </span><span class="s5">= </span><span class="s6">3</span>
+  <span class="s4">@@health_reward </span><span class="s5">= </span><span class="s6">5</span>
+  <span class="s4">@@max_attack </span><span class="s5">= </span><span class="s6">3</span>
+  <span class="s4">@@max_shield </span><span class="s5">= </span><span class="s6">2</span>
+  <span class="s4">@@generator </span><span class="s5">= </span><span class="s3">Random</span><span class="s5">.new</span>
+
+  <span class="s2">def self</span><span class="s5">.random_pos(max)                    </span><span class="s0">#genera un numero desde 0 hasta max-1</span>
+    <span class="s4">@@generator</span><span class="s5">.rand(</span><span class="s6">0</span><span class="s5">...max)                 </span><span class="s0"># Excluye max al poner 3 puntos</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.who_starts(nplayers)               </span><span class="s0"># Este metodo, el anterior y el de intensity no estan probados</span>
+    <span class="s4">@@generator</span><span class="s5">.rand(</span><span class="s6">0</span><span class="s5">...nplayers)</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.random_intelligence</span>
+    <span class="s4">@@generator</span><span class="s5">.rand * </span><span class="s4">@@max_intelligence      </span><span class="s0"># Genera de 0 hasta 1 (excluido) * @@MAX_INTELLIGENCE</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.random_strength</span>
+    <span class="s4">@@generator</span><span class="s5">.rand * </span><span class="s4">@@max_strength</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.resurrect_player</span>
+    <span class="s4">@@generator</span><span class="s5">.rand &lt; </span><span class="s6">0.5                     </span><span class="s0"># Deberia quizas poner una constante para evitar numero magico¿?</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.weapons_reward</span>
+    <span class="s4">@@generator</span><span class="s5">.rand(</span><span class="s6">0</span><span class="s5">..</span><span class="s4">@@weapons_reward</span><span class="s5">)      </span><span class="s0"># Genera un numero entre 0 y @@weapons_reward incluido (2 puntos)</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.shields_reward</span>
+    <span class="s4">@@generator</span><span class="s5">.rand(</span><span class="s6">0</span><span class="s5">..</span><span class="s4">@@shields_reward</span><span class="s5">)</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.health_reward</span>
+    <span class="s4">@@generator</span><span class="s5">.rand(</span><span class="s6">0</span><span class="s5">..</span><span class="s4">@@health_reward</span><span class="s5">)</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.weapon_power</span>
+    <span class="s4">@@generator</span><span class="s5">.rand * </span><span class="s4">@@max_attack</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.shield_power</span>
+    <span class="s4">@@generator</span><span class="s5">.rand * </span><span class="s4">@@max_shield</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.uses_left</span>
+    <span class="s4">@@generator</span><span class="s5">.rand(</span><span class="s6">0</span><span class="s5">..</span><span class="s4">@@max_uses</span><span class="s5">)</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.intensity(competence)</span>
+    <span class="s4">@@generator</span><span class="s5">.rand * competence</span>
+  <span class="s2">end</span>
+  <span class="s2">def self</span><span class="s5">.discard_element(uses_left)             </span><span class="s0"># Para que descarte con probabilidad inv. proporcional</span>
+    <span class="s4">@@generator</span><span class="s5">.rand &gt;= uses_left.to_f / </span><span class="s4">@@max_uses</span>
+  <span class="s2">end</span>
+<span class="s2">end</span>
+</pre>
+</body>
+</html>

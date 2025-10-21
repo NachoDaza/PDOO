@@ -1,0 +1,46 @@
+<html>
+<head>
+<title>weapon.rb</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #808080; font-style: italic;}
+.s1 { color: #bcbec4;}
+.s2 { color: #cf8e6d;}
+.s3 { color: #fefff9;}
+.s4 { color: #bcbec4;}
+.s5 { color: #c77dbb;}
+.s6 { color: #74a4c8;}
+.s7 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+weapon.rb</font>
+</center></td></tr></table>
+<pre><span class="s0"># frozen_string_literal: true</span>
+<span class="s0"># Clase que representa las armas que utiliza el jugador durante los combates</span>
+
+<span class="s2">class </span><span class="s3">Weapon</span>
+  <span class="s2">def </span><span class="s4">initialize(power, uses)</span>
+    <span class="s5">@power </span><span class="s4">= power.to_f         </span><span class="s0"># Atributos de instancia (por defecto privados)</span>
+    <span class="s5">@uses </span><span class="s4">= uses</span>
+  <span class="s2">end</span>
+  <span class="s2">def </span><span class="s4">attack                    </span><span class="s0"># Metodo de instancia publico que devuelve un float</span>
+    <span class="s2">if </span><span class="s5">@uses </span><span class="s4">&gt; </span><span class="s6">0</span>
+      <span class="s5">@uses </span><span class="s4">-=</span><span class="s6">1</span>
+      <span class="s5">@power</span>
+      <span class="s2">else </span><span class="s6">0.0</span>
+    <span class="s2">end</span>
+  <span class="s2">end</span>
+  <span class="s2">def </span><span class="s4">to_s                       </span><span class="s0"># Metodo publico que devuelve string</span>
+    <span class="s7">&quot;W[</span><span class="s4">#{</span><span class="s5">@power</span><span class="s4">}</span><span class="s7">, </span><span class="s4">#{</span><span class="s5">@uses</span><span class="s4">}</span><span class="s7">]&quot;</span>
+  <span class="s2">end</span>
+  <span class="s2">def </span><span class="s4">discard()                  </span><span class="s0"># Metodo publico que usa la clase Dice para descartar y devuelve un bool</span>
+    <span class="s3">Dice</span><span class="s4">.discard_element(</span><span class="s5">@uses</span><span class="s4">)</span>
+  <span class="s2">end</span>
+<span class="s2">end</span>
+</pre>
+</body>
+</html>
