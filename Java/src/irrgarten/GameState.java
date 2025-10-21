@@ -2,7 +2,7 @@
 
 package irrgarten;
 
-class GameState{
+public class GameState{
 
     private String labyrinth;                    //Atributos de instancia privados
     private String players;

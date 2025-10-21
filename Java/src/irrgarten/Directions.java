@@ -2,6 +2,6 @@
 
 package irrgarten;
 
-enum Directions { LEFT, RIGHT, UP, DOWN}
+public enum Directions { LEFT, RIGHT, UP, DOWN}
 
 
