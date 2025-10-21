@@ -48,11 +48,10 @@ module Irrgarten
       else                                                              #Si player esta muerto se procede con inento de resurreccion
         manage_resurrection
       end
-      end_game = finished
-      unless end_game                                                   #Si no hay winner se sigue el juego
+      unless finished                                                   #Si no hay winner se sigue el juego
         next_player
       end
-      end_game
+      finished
     end
     def game_state                                            #Crea un game state
       GameState.new(@labyrinth.to_s, @players.to_s, @monsters.to_s, @players.size, finished, @log)
@@ -106,8 +105,7 @@ module Irrgarten
       end
     end
     def manage_resurrection                                     #Metodo para ver si un jugador resucita
-      resurrect = Dice.resurrect_player
-      if resurrect
+      if Dice.resurrect_player
         @current_player.resurrect
         log_resurrected
       else
