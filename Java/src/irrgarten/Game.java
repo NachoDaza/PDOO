@@ -59,9 +59,8 @@ public class Game {
         }else{
             manageResurrection();                                               //Si esta muerto se mira resucitar
         }
-        boolean endGame = finished();                                           //Ver si el juego ha terminado
-        if(!endGame) nextPlayer();                                              //Si no ha acabado se pasa al siguiente jugador
-        return endGame;
+        if(!finished()) nextPlayer();                                          //Si no ha acabado se pasa al siguiente jugador
+        return finished();
     }
     public GameState getGameState(){                                            //Crea instancia GameState con toda la info
         
@@ -93,8 +92,7 @@ public class Game {
         int currentRow = this.currentPlayer.getRow();
         int currentCol = this.currentPlayer.getCol();
         ArrayList<Directions> validMoves = this.labyrinth.validMoves(currentRow, currentCol);
-        Directions output = this.currentPlayer.move(preferredDirection, validMoves);
-        return output;
+        return this.currentPlayer.move(preferredDirection, validMoves);
     }
     private GameCharacter combat(Monster monster){                              //Combate entre monster y player (player starts)
     
@@ -128,8 +126,7 @@ public class Game {
     }
     private void manageResurrection(){                                          //Metodo para ver si un jugador resucita
         
-        boolean resurrect = Dice.resurrectPlayer();                             //Delega en Dice
-        if(resurrect){
+        if(Dice.resurrectPlayer()){
             
             this.currentPlayer.resurrect();
             logResurrected();
