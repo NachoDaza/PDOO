@@ -63,7 +63,7 @@ public class Labyrinth {
         
         if(this.emptyPos(row, col)){
             
-            this.labyrinth[row][col] = MONSTER_CHAR;                            
+            set(row,col,MONSTER_CHAR);                            
             this.monsters[row][col] = monster;
             monster.setPos(row,col);
         }
@@ -72,13 +72,29 @@ public class Labyrinth {
         
         throw new UnsupportedOperationException();
     }
-    public void addBlock(Orientation orientation, int startRow, int startCol, int length){          //Se hara mas tarde
+    public void addBlock(Orientation orientation, int startRow, int startCol, int length){          //Agrega bloque al laberinto
         
-        throw new UnsupportedOperationException();
+        int incRow = 0;
+        int incCol = 0;
+        if(orientation == Orientation.VERTICAL) incRow = 1; 
+        else incCol = 1;
+        int row = startRow;
+        int col = startCol;
+        while(posOK(row,col) && emptyPos(row,col) && length > 0){
+            
+            set(row,col,BLOCK_CHAR);                                            //He tenido que agregar este metodo
+            length -=1;
+            row +=incRow;
+            col +=incCol;
+        }
     }
     public ArrayList<Directions>validMoves(int row, int col){                   //Se hara mas tarde
         
         throw new UnsupportedOperationException();
+    }
+    private void set(int row, int col, char c){                                 //Metodo setter para labyrinth
+        
+        if(posOK(row,col))this.labyrinth[row][col] = c;
     }
     private boolean posOK(int row, int col){                                    //Metodo para ver si la casilla esta dentro de dim.
         
@@ -114,8 +130,8 @@ public class Labyrinth {
         
         if(this.posOK(row,col)){
             
-            if(this.combatPos(row,col)) this.labyrinth[row][col] = MONSTER_CHAR;
-            else this.labyrinth[row][col] = EMPTY_CHAR;
+            if(this.combatPos(row,col)) set(row,col,MONSTER_CHAR);
+            else set(row,col,EMPTY_CHAR);
         }
     }
     private int[] dir2Pos(int row, int col, Directions direction){              //Metodo para ver a que casilla se avanzaria
