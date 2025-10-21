@@ -143,7 +143,26 @@ module Irrgarten
       [row,col]
     end
     def put_player_2d(old_row, old_col, row, col, player)                       #Se hara mas tarde
-
+      output = nil
+      if can_step_on(row, col)
+        if pos_ok(old_row,old_col)
+          p = @players[old_row][old_col]
+          if p == player
+            update_old_pos(old_row,old_col)
+            @players[old_row][old_col] = nil
+          end
+        end
+        if monster_pos(row,col)
+          set(row,col,@@combat_char)
+          output = @monsters[row][col]
+        else
+          number = player.number
+          set(row,col,number)
+        end
+        @players[row][col] = player
+        player.set_pos(row,col)
+      end
+      output
     end
   end
 end
