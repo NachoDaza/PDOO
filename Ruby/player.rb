@@ -75,12 +75,12 @@ module Irrgarten
         @weapons.push(w)
       end
     end
-    def receive_shield(shield)                                    #Metodo que agrega un escudo y quizas quita alguno
+    def receive_shield(s)                                          #Metodo que agrega un escudo y quizas quita alguno
       @shields.delete_if do |shield|
         shield.discard
       end
       if @shields.size < @@max_shields
-        @shields.push(shield)
+        @shields.push(s)
       end
     end
     def new_weapon                                                #Metodo para crear arma delegando en weapon

@@ -39,7 +39,7 @@ module Irrgarten
     end
     def add_monster(row, col, monster)                                        #Metodo para agregar monster si pos esta empty
       if empty_pos(row,col)
-        @labyrinth[row][col] = @@monster_char                                 #Agrega char_monster en labyrinth, monster en su matriz
+        set(row,col,@@monster_char)                                           #Agrega char_monster en labyrinth, monster en su matriz
         @monsters[row][col] = monster                                         #y setea al monster su posicion con set_pos
         monster.set_pos(row, col)
       end
@@ -47,13 +47,32 @@ module Irrgarten
     def put_player(direction, player)                                         #Se hara mas tarde
 
     end
-    def add_block(orientation, start_row, start_col, length)                  #Se hara mas tarde
-
+    def add_block(orientation, start_row, start_col, length)                  #Agrega bloque al laberinto
+      inc_row = 0
+      inc_col = 0
+      if orientation == orientation::VERTICAL
+        inc_row = 1
+      else
+        inc_col = 1
+      end
+      row = start_row
+      col = start_col
+      while pos_ok(row,col) && empty_pos(row,col) && length > 0
+        set(row,col,@@block_char)
+        length -=1
+        row +=inc_row
+        col +=inc_col
+      end
     end
     def valid_moves(row,col)                                                  #Se hara mas tarde
 
     end
     private                                                                   #Ahora son metodos privados
+    def set(row,col,c)                                                        #Lo he hecho yo porque salia en UML
+      if pos_ok(row,col)
+        @labyrinth[row][col] = c
+      end
+    end
     def pos_ok(row, col)                                                      #Comprobar si la casiila esta dentro de limites
       row>=0 && row<@n_rows && col>=0 && col<@n_cols
     end
@@ -74,9 +93,9 @@ module Irrgarten
     end
     def update_old_pos(row,col)                                               #Metodo para actualizar casilla tras paso jugador
       if combat_pos(row,col)
-        @labyrinth[row][col] = @@monster_char
+        set(row,col,@@monster_char)
       else
-        @labyrinth[row][col] = @@empty_char
+        set(row,col,@@empty_char)
       end
     end
     def dir_2_pos(row, col, direction)                                        #Devuelve siguiente pos dada una direccion y una pos
