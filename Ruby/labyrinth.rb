@@ -11,6 +11,7 @@ module Irrgarten
     @@exit_char = 'E'
     @@row = 0
     @@col = 1
+    @@put_player_old = -1
 
     def initialize(n_rows, n_cols, exit_row, exit_col)                 #Constructor
       @n_rows = n_rows
@@ -21,8 +22,11 @@ module Irrgarten
       @players = Array.new(@n_rows) {Array.new(@n_cols)}
       @labyrinth = Array.new(@n_rows) {Array.new(@n_cols, @@empty_char)}      #Inserta ya el empty_char
     end
-    def spread_players(players)                                               #Se hara mas tarde
-
+    def spread_players(players)                                               #Recorre players y pone 2d
+      players.each do |player|
+        pos = random_empty_pos
+        put_player_2d(@@put_player_old, @@put_player_old, pos[@@row], pos[@@col], player)
+      end
     end
     def have_a_winner                                                         #Metodo para ver si hay winner
       @players[@exit_row][@exit_col] != nil                                  #Como null en java es nill en ruby
@@ -44,8 +48,12 @@ module Irrgarten
         monster.set_pos(row, col)
       end
     end
-    def put_player(direction, player)                                         #Se hara mas tarde
-
+    def put_player(direction, player)                                         #Metodo que mueve al jugador y devuelve monster
+      old_row = player.row
+      old_col = player.col
+      new_pos = dir_2_pos(old_row, old_col, direction)
+      monster = put_player_2d(old_row, old_col, new_pos[@@row], new_pos[@@col], player)
+      monster
     end
     def add_block(orientation, start_row, start_col, length)                  #Agrega bloque al laberinto
       inc_row = 0
@@ -64,8 +72,21 @@ module Irrgarten
         col +=inc_col
       end
     end
-    def valid_moves(row,col)                                                  #Se hara mas tarde
-
+    def valid_moves(row,col)                                                  #Devuelve array con direcciones validas
+      output = []
+      if can_step_on(row+1, col)
+        output.push(Directions::down)
+      end
+      if can_step_on(row-1, col)
+        output.push(Directions::up)
+      end
+      if can_step_on(row, col+1)
+        output.push(Directions::right)
+      end
+      if can_step_on(row, col-1)
+        output.push(Directions::left)
+      end
+      output
     end
     private                                                                   #Ahora son metodos privados
     def set(row,col,c)                                                        #Lo he hecho yo porque salia en UML
