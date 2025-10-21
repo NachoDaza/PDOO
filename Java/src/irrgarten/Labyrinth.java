@@ -166,9 +166,34 @@ public class Labyrinth {
         
         return new int[] {row,col};
     }
-    private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player){       //Se hara mas adelante
+    private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player){       //Pone player 2d
         
-        throw new UnsupportedOperationException();
+        Monster output = null;                                                  //Inicializa monster null
+        if(canStepOn(row,col)){                                                 //Si se puede mover...
+            
+            if(posOK(oldRow, oldCol)){                                          //Si posOk
+                
+                Player p = this.players[oldRow][oldCol];                        //Guarda el player
+                if(p == player){
+                    
+                    updateOldPos(oldRow, oldCol);                               //Actualiza posicion antigua
+                    this.players[oldRow][oldCol] = null;                        //Quita de players la antigua casilla
+                }
+            }
+            boolean monsterPos = monsterPos(row, col);                          //Si en la nueva hay monster
+            if(monsterPos){
+                
+                set(row, col, COMBAT_CHAR);                                     //Inicia combate poniendo casilla combate
+                output = this.monsters[row][col];                               //Devuelve el monster a combatir
+            }else{
+                
+                char number = player.getNumber();
+                set(row,col,number);                                            //Si no hay monster pues pone al player
+            }
+            this.players[row][col] = player;                                    //Actualiza el nuevo player
+            player.setPos(row, col);             
+        }
+        return output;
     }
 }
 
