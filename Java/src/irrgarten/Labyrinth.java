@@ -78,8 +78,7 @@ public class Labyrinth {
         int oldRow = player.getRow();
         int oldCol = player.getCol();
         int[] newPos = dir2Pos(oldRow, oldCol, direction);
-        Monster monster = putPlayer2D(oldRow, oldCol, newPos[ROW], newPos[COL], player);
-        return monster;
+        return putPlayer2D(oldRow, oldCol, newPos[ROW], newPos[COL], player);
     }
     public void addBlock(Orientation orientation, int startRow, int startCol, int length){          //Agrega bloque al laberinto
         
