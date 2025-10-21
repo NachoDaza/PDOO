@@ -52,8 +52,7 @@ module Irrgarten
       old_row = player.row
       old_col = player.col
       new_pos = dir_2_pos(old_row, old_col, direction)
-      monster = put_player_2d(old_row, old_col, new_pos[@@row], new_pos[@@col], player)
-      monster
+      put_player_2d(old_row, old_col, new_pos[@@row], new_pos[@@col], player)
     end
     def add_block(orientation, start_row, start_col, length)                  #Agrega bloque al laberinto
       inc_row = 0
