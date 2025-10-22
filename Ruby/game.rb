@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 # Clase para el juego
-
 module Irrgarten
+  require_relative 'orientation'
+  require_relative 'game_state'
+  require_relative 'game_character'
   class Game
 
     @@max_rounds = 10                                       #Atributos de clase privados (constantes)
     @@n_rows = 8                                            #Estas las he puesto yo
     @@n_cols = 8
     @@n_monsters = 8
-    @@n_blocks = 16
+    @@n_blocks = 8
     @@max_length = 3
     @@initial_name = "Monster #"
 
@@ -16,7 +18,7 @@ module Irrgarten
       @players = []
       n_players.times do |i|                                 #Bucle
         number = i.to_s
-        player = Player.new(number, Dice.random_intelligence, Dice.random_strength)
+        player = Irrgarten::Player.new(number, Dice.random_intelligence, Dice.random_strength)
         @players.push(player)                                #Inserta el player creado en @players
       end
       @current_player_index = Dice.who_starts(n_players)
@@ -54,17 +56,27 @@ module Irrgarten
       finished
     end
     def game_state                                            #Crea un game state
-      GameState.new(@labyrinth.to_s, @players.to_s, @monsters.to_s, @players.size, finished, @log)
+      players_str = ""                                        #Para que se haga bien el string de players
+      @players.each do |player|
+        players_str += player.to_s + "\n"
+      end
+      monsters_str = ""
+      @monsters.each do |monster|
+        monsters_str += monster.to_s + "\n"
+      end
+      GameState.new(@labyrinth.to_s, players_str, monsters_str, @players.index(@current_player), finished, @log)
     end
     private                                                   #A partir de aqui son privados
     def configure_labyrinth                                   #Configura el laberinto, la longitud conge la maxima de bloque
       @@n_monsters.times do |n|
         monster_name = @@initial_name + n.to_s
-        @labyrinth.add_monster(Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), Monster.new(monster_name, Dice.random_intelligence, Dice.random_strength))
+        monster = Monster.new(monster_name, Dice.random_intelligence, Dice.random_strength)
+        @labyrinth.add_monster(Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), monster)
+        @monsters.push(monster)
       end
       @@n_blocks.times do |n|
-        @labyrinth.add_block(:horizontal, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), @@max_length)
-        @labyrinth.add_block(:vertical, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), @@max_length)
+        @labyrinth.add_block(Irrgarten::Orientation::HORIZONTAL, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), @@max_length)
+        @labyrinth.add_block(Irrgarten::Orientation::VERTICAL, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), @@max_length)
       end
     end
     def next_player                                             #Pasar de jugador
@@ -79,17 +91,17 @@ module Irrgarten
     end
     def combat(monster)                                         #Combate entre monster y jugador (empieza player)
       rounds = 0
-      winner = GameCharacter::PLAYER                            #Predispone winner player
+      winner = Irrgarten::GameCharacter::PLAYER                 #Predispone winner player
       player_attack = @current_player.attack                    #Obtiene player attack
       lose = monster.defend(player_attack)                      #Devuelve false y actualiza salud monster si se puede defender
       while !lose && rounds < @@max_rounds                      #Mientras ninguno muera...
-        winner = GameCharacter::MONSTER                         #Ahora ataca monster
+        winner = Irrgarten::GameCharacter::MONSTER              #Ahora ataca monster
         rounds +=1
         monster_attack = monster.attack
         lose = @current_player.defend(monster_attack)
         unless lose                                             #Si player sobrevive ataca el ahora
           player_attack = @current_player.attack
-          winner = GameCharacter::PLAYER
+          winner = Irrgarten::GameCharacter::PLAYER
           lose = monster.defend(player_attack)
         end
       end
@@ -97,7 +109,7 @@ module Irrgarten
       winner
     end
     def manage_reward(winner)                                   #Metodo que controla el recibir recompensa y carga mensajes post combate
-      if winner == GameCharacter::PLAYER
+      if winner == Irrgarten::GameCharacter::PLAYER
         @current_player.receive_reward
         log_player_won
       else

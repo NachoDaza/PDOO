@@ -14,7 +14,7 @@ module Irrgarten
       @row = @@null
       @col = @@null
     end
-    def dead                                                        #Metodo que devuelve si el player esta muerto
+    def dead                                                        #Metodo que devuelve si el monster esta muerto
       @health <= 0
     end
     def attack                                                      #Metodo que delega en Dice
@@ -36,7 +36,7 @@ module Irrgarten
       @col = col
     end
     def to_s                                                        #Redefinicion del metodo to_s
-      "\nName: #{@name}, intelligence #{@intelligence}, strength #{@strength}, health #{@health}, pos(r-c) #{@row}-#{@col}"
+      "#{@name}    #{@intelligence}     #{@strength}     #{@health}     #{@row}-#{@col}"
     end
     private
     def got_wounded                                                 #Metodo privado segun diagrama que decrementa health

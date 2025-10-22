@@ -2,6 +2,8 @@
 # Clase que gestiona instancias de Player
 
 module Irrgarten
+  require_relative 'weapon'
+  require_relative 'shield'
   class Player
 
     attr_reader :row, :col, :number                 #Getter para row, col y number
@@ -38,8 +40,8 @@ module Irrgarten
       @health <= 0
     end
     def move(direction, valid_moves)                              #Asigna una direccion valida si la que dio el jugador no es valida
-      if !valid_moves.include(direction) && !valid_moves.empty
-        valid_moves[0]
+      if !valid_moves.include?(direction) && !valid_moves.empty?
+        direction = valid_moves[0]
       end
       direction
     end
@@ -64,7 +66,7 @@ module Irrgarten
       @health += extra_health
     end
     def to_s                                                      #Metodo para mostrar objeto + info
-      "\nName #{@name}, number #{@number}, intelligence #{@intelligence}, strength #{@strength}, health #{@health}, pos(r-c) #{@row}-#{@col}, consecutive hits #{@consecutive_hits}, weapons #{@weapons}, shields #{@shields}."
+      "#{@name}   #{@number}     #{@intelligence}   #{@strength}    #{@health}    #{@row}-#{@col}       #{@consecutive_hits}        #{@weapons}        #{@shields}"
     end
     private                                                       #Metodos a partir de aqui privados
     def receive_weapon(w)                                         #Metodo que agrega un arma y quizas quita alguna

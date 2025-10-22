@@ -58,10 +58,10 @@ module Irrgarten
 
       def show_game(game_state)
         puts "\n---------- GAME STATE ----------"
-        puts "\nPlayers:"
+        puts "\nPlayer     Num    Intelligence        Strength             Health  Pos   ConsHits   Weapons    Shields"
         puts game_state.players
         puts "\nCurrent player: #{game_state.current_player}"
-        puts "\nMonsters:"
+        puts "\nMonster       Intelligence          Strength            Health    Pos"
         puts game_state.monsters
         puts "\nLabyrinth:"
         puts game_state.labyrinth

@@ -21,6 +21,7 @@ module Irrgarten
       @monsters = Array.new(@n_rows) {Array.new(@n_cols)}                     #Inicializar las matrices como arrays de arrays
       @players = Array.new(@n_rows) {Array.new(@n_cols)}
       @labyrinth = Array.new(@n_rows) {Array.new(@n_cols, @@empty_char)}      #Inserta ya el empty_char
+      @labyrinth[@exit_row][@exit_col] = @@exit_char                          #Inserta la salida
     end
     def spread_players(players)                                               #Recorre players y pone 2d
       players.each do |player|
@@ -57,7 +58,7 @@ module Irrgarten
     def add_block(orientation, start_row, start_col, length)                  #Agrega bloque al laberinto
       inc_row = 0
       inc_col = 0
-      if orientation == orientation::VERTICAL
+      if orientation == Irrgarten::Orientation::VERTICAL
         inc_row = 1
       else
         inc_col = 1
@@ -74,16 +75,16 @@ module Irrgarten
     def valid_moves(row,col)                                                  #Devuelve array con direcciones validas
       output = []
       if can_step_on(row+1, col)
-        output.push(Directions::down)
+        output.push(Directions::DOWN)
       end
       if can_step_on(row-1, col)
-        output.push(Directions::up)
+        output.push(Directions::UP)
       end
       if can_step_on(row, col+1)
-        output.push(Directions::right)
+        output.push(Directions::RIGHT)
       end
       if can_step_on(row, col-1)
-        output.push(Directions::left)
+        output.push(Directions::LEFT)
       end
       output
     end
@@ -113,7 +114,11 @@ module Irrgarten
     end
     def update_old_pos(row,col)                                               #Metodo para actualizar casilla tras paso jugador
       if combat_pos(row,col)
-        set(row,col,@@monster_char)
+        if @monsters[row][col] == nil
+          set(row,col,@@empty_char)
+        else
+          set(row,col,@@monster_char)
+        end
       else
         set(row,col,@@empty_char)
       end
@@ -141,7 +146,7 @@ module Irrgarten
       end
       [row,col]
     end
-    def put_player_2d(old_row, old_col, row, col, player)                       #Se hara mas tarde
+    def put_player_2d(old_row, old_col, row, col, player)                       #Mueve el jugador en @players matriz y actualiza @labyrinth matriz
       output = nil
       if can_step_on(row, col)
         if pos_ok(old_row,old_col)
