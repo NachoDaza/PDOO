@@ -8,7 +8,7 @@ public class Game {
     private static final int N_ROWS = 8;                                        //Constantes que he puesto yo 
     private static final int N_COLS = 8;
     private static final int N_MONSTERS = 8;
-    private static final int N_BLOCKS = 16;
+    private static final int N_BLOCKS = 8;
     private static final int MAX_LENGTH = 3;
     private static final String INITIAL_NAME = "Monster #";
     
