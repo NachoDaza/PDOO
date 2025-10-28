@@ -15,7 +15,8 @@ module Irrgarten
     def self.main
       puts "\nStarting the game..."
       view = TextUI.new
-      game = Game.new(N_PLAYERS)
+      debug = false
+      game = Game.new(N_PLAYERS, debug)
       controller = Controller.new(game, view)
       controller.play
     end

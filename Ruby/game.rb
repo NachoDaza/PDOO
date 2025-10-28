@@ -14,20 +14,26 @@ module Irrgarten
     @@max_length = 3
     @@initial_name = "Monster #"
 
-    def initialize(n_players)                         #Constructor
+    def initialize(n_players, debug)                         #Constructor
       @players = []
-      n_players.times do |i|                                 #Bucle
-        number = i.to_s
-        player = Irrgarten::Player.new(number, Dice.random_intelligence, Dice.random_strength)
-        @players.push(player)                                #Inserta el player creado en @players
+      if !debug
+        n_players.times do |i|                                 #Bucle
+          number = i.to_s
+          player = Irrgarten::Player.new(number, Dice.random_intelligence, Dice.random_strength)
+          @players.push(player)                                #Inserta el player creado en @players
+        end
+        @current_player_index = Dice.who_starts(n_players)
+        @current_player = @players[@current_player_index]
+        @monsters = []
+        @labyrinth = Labyrinth.new(@@n_rows, @@n_cols, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols))
+        @log = "\n"
+        configure_labyrinth
+        @labyrinth.spread_players(@players)
+      else                                                  #Aqui se pondria lo que no es aleatorio
+
+        configure_labyrinth_debug
+        #falta colocar players
       end
-      @current_player_index = Dice.who_starts(n_players)
-      @current_player = @players[@current_player_index]
-      @monsters = []
-      @labyrinth = Labyrinth.new(@@n_rows, @@n_cols, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols))
-      @log = "\n"
-      configure_labyrinth
-      @labyrinth.spread_players(@players)
     end
     def finished                                              #Metodo que delega en dice para ver si hay winner
       @labyrinth.have_a_winner
@@ -78,6 +84,9 @@ module Irrgarten
         @labyrinth.add_block(Irrgarten::Orientation::HORIZONTAL, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), @@max_length)
         @labyrinth.add_block(Irrgarten::Orientation::VERTICAL, Dice.random_pos(@@n_rows), Dice.random_pos(@@n_cols), @@max_length)
       end
+    end
+    def configure_labyrinth_debug
+
     end
     def next_player                                             #Pasar de jugador
       @current_player_index = (@current_player_index + 1) % @players.size
