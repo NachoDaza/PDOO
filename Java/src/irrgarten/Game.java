@@ -22,26 +22,26 @@ public class Game {
     
     public Game(int nplayers, boolean debug){                                                  //Constructor
     
-    this.monsters = new ArrayList<>(); 
-    this.players = new ArrayList<>(nplayers);                               //Se fija el tamanio del array
-    this.labyrinth = new Labyrinth(N_ROWS, N_COLS, Dice.randomPos(N_ROWS),Dice.randomPos(N_COLS));
-    if(!debug){
-        
-            for(int i=0; i<nplayers; i++){                                          //Bucle para meter a los players
+        this.monsters = new ArrayList<>(); 
+        this.players = new ArrayList<>(nplayers);                               //Se fija el tamanio del array
+        this.labyrinth = new Labyrinth(N_ROWS, N_COLS, Dice.randomPos(N_ROWS),Dice.randomPos(N_COLS));
+        if(!debug){
 
-                char number = (char)('0' + i);                                      //Convertir el indice del jugador a char
-                Player player = new Player(number,Dice.randomIntelligence(),Dice.randomStrength());
-                this.players.add(i,player);
-            }
-            this.currentPlayerIndex = Dice.whoStarts(nplayers);                     //Ver quien empieza
-            this.currentPlayer = players.get(this.currentPlayerIndex);
-            this.log = "\n";
-            this.configureLabyrinth();                                              //Llamada a metodo propio
-            this.labyrinth.spreadPlayers(this.players.toArray(new Player[0]));      //Llamada a metodo de Labyrinth, hay que hacer conv.
-    }else{
-        
-        this.configureLabyrinthDebug(); 
-    }
+                for(int i=0; i<nplayers; i++){                                          //Bucle para meter a los players
+
+                    char number = (char)('0' + i);                                      //Convertir el indice del jugador a char
+                    Player player = new Player(number,Dice.randomIntelligence(),Dice.randomStrength());
+                    this.players.add(i,player);
+                }
+                this.currentPlayerIndex = Dice.whoStarts(nplayers);                     //Ver quien empieza
+                this.currentPlayer = players.get(this.currentPlayerIndex);
+                this.log = "\n";
+                this.configureLabyrinth();                                              //Llamada a metodo propio
+                this.labyrinth.spreadPlayers(this.players.toArray(new Player[0]));      //Llamada a metodo de Labyrinth, hay que hacer conv.
+        }else{
+
+            this.configureLabyrinthDebug(); 
+        }
     }                                                                           //Entre el arraylist que tenemos y el Player[] players
     public boolean finished(){                                                  //Metodo que delega y dice si ha acabado el juego
         
