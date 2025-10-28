@@ -100,8 +100,7 @@ module Irrgarten
     
       @labyrinth = Labyrinth.new(5, 5, 4, 4) # 5x5 con salida en (4,4)
     
-      @labyrinth.put_player_2d(-1, -1, 0, 0, player1)
-      @labyrinth.put_player_2d(-1, -1, 0, 1, player2)
+      @labyrinth.spread_players(@players)
     
       @labyrinth.add_monster(2, 2, monster1)
       @labyrinth.add_monster(3, 1, monster2)
