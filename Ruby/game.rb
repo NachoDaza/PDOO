@@ -86,7 +86,33 @@ module Irrgarten
       end
     end
     def configure_labyrinth_debug
-
+      @players = []
+      player1 = Player.new('1', 5.0, 7.0)
+      player2 = Player.new('2', 6.0, 6.5)
+      @players << player1
+      @players << player2
+    
+      @monsters = []
+      monster1 = Monster.new("Goblin", 3.0, 4.0)
+      monster2 = Monster.new("Orc", 5.0, 5.5)
+      @monsters << monster1
+      @monsters << monster2
+    
+      @labyrinth = Labyrinth.new(5, 5, 4, 4) # 5x5 con salida en (4,4)
+    
+      @labyrinth.put_player_2d(-1, -1, 0, 0, player1)
+      @labyrinth.put_player_2d(-1, -1, 0, 1, player2)
+    
+      @labyrinth.add_monster(2, 2, monster1)
+      @labyrinth.add_monster(3, 1, monster2)
+    
+      @labyrinth.add_block(:horizontal, 1, 2, 2) # fila 1, columnas 2-3
+      @labyrinth.add_block(:vertical, 2, 4, 2)   # columna 4, filas 2-3
+    
+      @current_player_index = 0
+      @current_player = @players[@current_player_index]
+    
+      @log = ""
     end
     def next_player                                             #Pasar de jugador
       @current_player_index = (@current_player_index + 1) % @players.size
