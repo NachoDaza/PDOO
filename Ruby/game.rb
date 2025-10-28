@@ -15,8 +15,9 @@ module Irrgarten
     @@initial_name = "Monster #"
 
     def initialize(n_players, debug)                         #Constructor
-      @players = []
+      
       if !debug
+        @players = []
         n_players.times do |i|                                 #Bucle
           number = i.to_s
           player = Irrgarten::Player.new(number, Dice.random_intelligence, Dice.random_strength)
@@ -32,7 +33,6 @@ module Irrgarten
       else                                                  #Aqui se pondria lo que no es aleatorio
 
         configure_labyrinth_debug
-        #falta colocar players
       end
     end
     def finished                                              #Metodo que delega en dice para ver si hay winner
