@@ -42,7 +42,7 @@ module Irrgarten
         puts "\nGame finished! No winner reached the exit."
       end
     end
-    
   end
+  Main.main
 end
 
