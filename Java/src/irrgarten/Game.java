@@ -21,9 +21,12 @@ public class Game {
     private Labyrinth labyrinth;            
     
     public Game(int nplayers, boolean debug){                                                  //Constructor
-        
+    
+    this.monsters = new ArrayList<>(); 
     this.players = new ArrayList<>(nplayers);                               //Se fija el tamanio del array
+    this.labyrinth = new Labyrinth(N_ROWS, N_COLS, Dice.randomPos(N_ROWS),Dice.randomPos(N_COLS));
     if(!debug){
+        
             for(int i=0; i<nplayers; i++){                                          //Bucle para meter a los players
 
                 char number = (char)('0' + i);                                      //Convertir el indice del jugador a char
@@ -32,8 +35,6 @@ public class Game {
             }
             this.currentPlayerIndex = Dice.whoStarts(nplayers);                     //Ver quien empieza
             this.currentPlayer = players.get(this.currentPlayerIndex);
-            this.monsters = new ArrayList<>();                                      //Inicializar contenedor monsters
-            this.labyrinth = new Labyrinth(N_ROWS, N_COLS, Dice.randomPos(N_ROWS),Dice.randomPos(N_COLS));      //Inicializar laberinto
             this.log = "\n";
             this.configureLabyrinth();                                              //Llamada a metodo propio
             this.labyrinth.spreadPlayers(this.players.toArray(new Player[0]));      //Llamada a metodo de Labyrinth, hay que hacer conv.
@@ -89,32 +90,30 @@ public class Game {
     }
     private void configureLabyrinthDebug(){
 
-        players.clear();                                            // --- Inicializar jugadores con stats fijos ---
         Player player1 = new Player('1', 5.0f, 7.0f);
         Player player2 = new Player('2', 6.0f, 6.5f);
         players.add(player1);
         players.add(player2);
-        monsters.clear();                                         // --- Inicializar monstruos con stats fijos ---
         Monster monster1 = new Monster("Goblin", 3.0f, 4.0f);
         Monster monster2 = new Monster("Orc", 5.0f, 5.5f);
         monsters.add(monster1);
         monsters.add(monster2);
     
-        labyrinth = new Labyrinth(5, 5, 4, 4);                         // 5x5 con salida en (4,4)    // --- Crear laberinto determinista ---
+        labyrinth = new Labyrinth(5, 5, 4, 4);                     
     
-        labyrinth.putPlayer2D(-1, -1, 0, 0, player1);                // --- Colocar jugadores en posiciones fijas ---
-        labyrinth.putPlayer2D(-1, -1, 0, 1, player2);
+        Player[] playersArray = players.toArray(new Player[0]);
+        labyrinth.spreadPlayers(playersArray);
     
-        labyrinth.addMonster(2, 2, monster1);                        // --- Colocar monstruos en posiciones fijas ---
+        labyrinth.addMonster(2, 2, monster1);                       
         labyrinth.addMonster(3, 1, monster2);
     
-        labyrinth.addBlock(Orientation.HORIZONTAL, 1, 2, 2);          // --- Colocar bloques fijos ---
+        labyrinth.addBlock(Orientation.HORIZONTAL, 1, 2, 2);         
         labyrinth.addBlock(Orientation.VERTICAL, 2, 4, 2);   
     
-        currentPlayerIndex = 0;                                        // --- Determinar jugador que empieza ---
+        currentPlayerIndex = 0;                                       
         currentPlayer = players.get(currentPlayerIndex);
     
-        log = "\n";                                                 // --- Inicializar log ---
+        log = "\n";                                               
     }
     private void nextPlayer(){                                                  //Para pasar de jugador
         
