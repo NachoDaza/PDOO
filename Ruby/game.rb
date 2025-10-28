@@ -10,7 +10,7 @@ module Irrgarten
     @@n_rows = 8                                            #Estas las he puesto yo
     @@n_cols = 8
     @@n_monsters = 8
-    @@n_blocks = 8
+    @@n_blocks = 5
     @@max_length = 3
     @@initial_name = "Monster #"
 
