@@ -38,6 +38,7 @@ public class Labyrinth {
                 labyrinth[i][j] = EMPTY_CHAR;
             }
         }
+        this.labyrinth[exitRow][exitCol] = EXIT_CHAR;
     }
     public void spreadPlayers(Player[] players){                                //Recorre players y pone 2D
         
