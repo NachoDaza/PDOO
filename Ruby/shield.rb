@@ -16,7 +16,7 @@ module Irrgarten
       end
     end
     def to_s                                # Metodo publico que devuelve string
-      "W[#{@protection}, #{@uses}]"
+      "S[#{@protection}, #{@uses}]"
     end
     def discard                             # Metodo publico que usa la clase Dice para descartar y devuelve un bool
       Dice.discard_element(@uses)

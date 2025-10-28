@@ -66,7 +66,16 @@ module Irrgarten
       @health += extra_health
     end
     def to_s                                                      #Metodo para mostrar objeto + info
-      "#{@name}   #{@number}     #{@intelligence}   #{@strength}    #{@health}    #{@row}-#{@col}       #{@consecutive_hits}        #{@weapons}        #{@shields}"
+      weapons_text = ""
+      @weapons.each do |w|
+        weapons_text += "#{w.to_s}, "
+      end
+      shields_text = ""
+      @shields.each do |s|
+        shields_text += "#{s.to_s}, "
+      end
+
+      "#{@name}   #{@number}     #{@intelligence}   #{@strength}    #{@health}    #{@row}-#{@col}       #{@consecutive_hits}        #{weapons_text}        #{shields_text}"
     end
     private                                                       #Metodos a partir de aqui privados
     def receive_weapon(w)                                         #Metodo que agrega un arma y quizas quita alguna
