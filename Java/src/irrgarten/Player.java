@@ -14,6 +14,9 @@ class Player extends LabyrinthCharacter{
   private ArrayList<Weapon> weapons;                                            //Atributos privados (array) por la relacion con las clases Weapon y Shield
   private ArrayList<Shield> shields;
   
+  private WeaponCardDeck weaponCardDeck;                                        // atributos de las cartas
+  private ShieldCardDeck shieldCardDeck;
+  
   private char number;
   private int consecutiveHits;
 
@@ -24,6 +27,8 @@ class Player extends LabyrinthCharacter{
     this.consecutiveHits = CONSECUTIVE_HITS_INITIAL;
     this.weapons = new ArrayList<>();                                           //Para inicializar los array de instancia
     this.shields = new ArrayList<>();
+    this.weaponCardDeck = new WeaponCardDeck();                                 //Inicializar las barajas
+    this.shieldCardDeck = new ShieldCardDeck();
   }
   public Player(Player other){
       
@@ -32,6 +37,8 @@ class Player extends LabyrinthCharacter{
     this.consecutiveHits = other.consecutiveHits;
     this.weapons = new ArrayList<>();                                           // no copia arrays, solo se usa en resurrect
     this.shields = new ArrayList<>();                                           // y como hay que quitarle armas y escudos pues no problema
+    this.weaponCardDeck = new WeaponCardDeck();
+    this.shieldCardDeck = new ShieldCardDeck();
   }
   public void resurrect(){                                                      //Metodo que resucita a un player
 
