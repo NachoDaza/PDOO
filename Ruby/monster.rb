@@ -3,19 +3,10 @@
 
 module Irrgarten
 
-  class Monster
+  class Monster < LabyrinthCharacter                                #Se declara como subclase
     @@initial_health = 5                                            #Atributo de clase privado (constantes)
-    @@null = -1
-    def initialize(name, intelligence, strength)             #Constructor
-      @name = name
-      @intelligence = intelligence.to_f
-      @strength = strength.to_f
-      @health = @@initial_health.to_f
-      @row = @@null
-      @col = @@null
-    end
-    def dead                                                        #Metodo que devuelve si el monster esta muerto
-      @health <= 0
+    def initialize(name, intelligence, strength)             #Constructor llamando al de la superclase
+      super(name, intelligence, strength, @@initial_health)
     end
     def attack                                                      #Metodo que delega en Dice
       Dice.intensity(@strength)
@@ -30,17 +21,6 @@ module Irrgarten
         end
       end
       is_dead
-    end
-    def set_pos(row, col)                                           #Metodo setter de fila y columna
-      @row = row
-      @col = col
-    end
-    def to_s                                                        #Redefinicion del metodo to_s
-      "#{@name}    #{@intelligence}     #{@strength}     #{@health}     #{@row}-#{@col}"
-    end
-    private
-    def got_wounded                                                 #Metodo privado segun diagrama que decrementa health
-      @health -= 1
     end
   end
 end

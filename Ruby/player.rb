@@ -4,24 +4,25 @@
 module Irrgarten
   require_relative 'weapon'
   require_relative 'shield'
-  class Player
+  class Player < LabyrinthCharacter                 # se declara como subclase
 
-    attr_reader :row, :col, :number                 #Getter para row, col y number
+    attr_reader :number
     @@max_weapons = 2                               #Atributos de clase privados (constantes)
     @@max_shields = 3
     @@initial_health = 10
     @@hits_2_lose = 3
-    @@null = -1
     @@consecutive_hits_initial = 0
     @@initial_name = "Player #"
     def initialize(number, intelligence, strength)        #Constructor
-      @name = @@initial_name + number
+      super(@@initial_name + number, intelligence, strength, @@initial_health)    #llama al constructor de superclase
       @number = number
-      @intelligence = intelligence.to_f
-      @strength = strength.to_f
-      @health = @@initial_health.to_f
-      @row = @@null
-      @col = @@null
+      @consecutive_hits = @@consecutive_hits_initial
+      @weapons = []
+      @shields = []
+    end
+    def copy_player(other)
+      copy_character(other)
+      @number = other.number
       @consecutive_hits = @@consecutive_hits_initial
       @weapons = []
       @shields = []
@@ -35,9 +36,6 @@ module Irrgarten
     def set_pos(row, col)                                         #Metodo setter de dos cosas a la vez (por separado podria ser attr_wr)
       @row = row
       @col = col
-    end
-    def dead                                                      #Metodo para ver si un jugador esta muerto
-      @health <= 0
     end
     def move(direction, valid_moves)                              #Asigna una direccion valida si la que dio el jugador no es valida
       if !valid_moves.include?(direction) && !valid_moves.empty?
@@ -74,8 +72,7 @@ module Irrgarten
       @shields.each do |s|
         shields_text += "#{s.to_s}, "
       end
-
-      "#{@name}   #{@number}     #{@intelligence}   #{@strength}    #{@health}    #{@row}-#{@col}       #{@consecutive_hits}        #{weapons_text}        #{shields_text}"
+      super + " #{@number}       #{@consecutive_hits}        #{weapons_text}        #{shields_text}"    #sobrescribe el de la superclase
     end
     private                                                       #Metodos a partir de aqui privados
     def receive_weapon(w)                                         #Metodo que agrega un arma y quizas quita alguna
@@ -100,23 +97,6 @@ module Irrgarten
     def new_shield                                                #Metodo para crear escudo delegando en shield
       Shield.new(Dice.shield_power, Dice.uses_left)
     end
-    def sum_weapons                                               #Metodo que calcula la suma de la fuerza de las armas
-      total_sum = 0.0
-      @weapons.each do |weapon|
-        total_sum += weapon.attack
-      end
-      total_sum
-    end
-    def sum_shields                                               #Metodo que calcula la suma de la fuerza de los escudos
-      total_sum = 0.0
-      @shields.each do |shield|
-        total_sum += shield.protect
-      end
-      total_sum
-    end
-    def defensive_energy                                          #Metodo que devuelve la suma de los escudos + intelligence player
-      sum_shields + @intelligence
-    end
     def manage_hit(received_attack)                               #Metodo para cuando se recive ataque
       defense = defensive_energy
       if defense < received_attack                                #Si supera la defensa se recive dmg y aumentan hits consecutivos
@@ -134,11 +114,26 @@ module Irrgarten
     def reset_hits                                                #Metodo que resetea los hits consecutivos
       @consecutive_hits = @@consecutive_hits_initial
     end
-    def got_wounded                                               #Metodo que decrementa health en 1
-      @health -= 1
-    end
     def inc_consecutive_hits                                      #Metodo que incrementa hits consecutivos en 1
       @consecutive_hits += 1
+    end
+    protected
+    def sum_weapons                                               #Metodo que calcula la suma de la fuerza de las armas
+      total_sum = 0.0
+      @weapons.each do |weapon|
+        total_sum += weapon.attack
+      end
+      total_sum
+    end
+    def sum_shields                                               #Metodo que calcula la suma de la fuerza de los escudos
+      total_sum = 0.0
+      @shields.each do |shield|
+        total_sum += shield.protect
+      end
+      total_sum
+    end
+    def defensive_energy                                          #Metodo que devuelve la suma de los escudos + intelligence player
+      sum_shields + @intelligence
     end
   end
 end

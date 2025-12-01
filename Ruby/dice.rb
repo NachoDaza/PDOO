@@ -28,7 +28,7 @@ module Irrgarten
       @@generator.rand * @@max_strength
     end
     def self.resurrect_player
-      @@generator.rand < 0.5                     # Deberia quizas poner una constante para evitar numero magico¿?
+      @@generator.rand < @@resurrect_prob
     end
     def self.weapons_reward
       @@generator.rand(0..@@weapons_reward)      # Genera un numero entre 0 y @@weapons_reward incluido (2 puntos)
@@ -53,6 +53,12 @@ module Irrgarten
     end
     def self.discard_element(uses_left)             # Para que descarte con probabilidad inv. proporcional
       @@generator.rand >= uses_left.to_f / @@max_uses
+    end
+    def self.next_step(preference, valid_moves, intelligence)
+      if intelligence/@@max_intelligence > @@generator.rand
+        preference
+      else valid_moves[@@generator.rand(valid_moves.size)]
+      end
     end
   end
 end

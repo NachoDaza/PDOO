@@ -3,23 +3,15 @@
 
 module Irrgarten
 
-  class Shield
+  class Shield < CombatElement
     def initialize(protection, uses)
-      @protection = protection.to_f         # Atributos de instancia (por defecto privados)
-      @uses = uses
+      super(protection, uses)               # llama al constructor de la superclase
     end
-    def protect                             # Metodo de instancia publico que devuelve un float
-      if @uses > 0
-        @uses -= 1
-        @protection
-        else 0.0
-      end
+    def protect                             # delega en metodo de superclase
+      produce_effect
     end
-    def to_s                                # Metodo publico que devuelve string
-      "S[#{@protection}, #{@uses}]"
-    end
-    def discard                             # Metodo publico que usa la clase Dice para descartar y devuelve un bool
-      Dice.discard_element(@uses)
+    def to_s                                # delega en metodo de superclase y amplia
+      "\nS#{super}"
     end
   end
 end

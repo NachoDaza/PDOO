@@ -88,6 +88,11 @@ module Irrgarten
       end
       output
     end
+    def place_character(character)
+      row = character.row
+      col = character.col
+      @players[row][col] = character
+    end
     private                                                                   #Ahora son metodos privados
     def set(row,col,c)                                                        #Lo he hecho yo porque salia en UML
       if pos_ok(row,col)

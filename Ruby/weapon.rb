@@ -3,23 +3,15 @@
 
 module Irrgarten
 
-  class Weapon
+  class Weapon < CombatElement    # se declara como subclase
     def initialize(power, uses)
-      @power = power.to_f         # Atributos de instancia (por defecto privados)
-      @uses = uses
+      super(power, uses)          # super llama al constructor de combatelement
     end
-    def attack                    # Metodo de instancia publico que devuelve un float
-      if @uses > 0
-        @uses -=1
-        @power
-        else 0.0
-      end
+    def attack                    # llama al metodo de combatelement
+      produce_effect
     end
-    def to_s                       # Metodo publico que devuelve string
-      "W[#{@power}, #{@uses}]"
-    end
-    def discard                    # Metodo publico que usa la clase Dice para descartar y devuelve un bool
-      Dice.discard_element(@uses)
+    def to_s                       # sobrescribe y suma al metodo de combatelement
+      "\nW#{super}"
     end
   end
 end

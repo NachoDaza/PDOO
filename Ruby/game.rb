@@ -152,7 +152,10 @@ module Irrgarten
     end
     def manage_resurrection                                     #Metodo para ver si un jugador resucita
       if Dice.resurrect_player
-        @current_player.resurrect
+        new_player_state = @current_player.class.new(@current_player.number, @current_player.intelligence, @current_player.strength)
+        new_player_state.copy_player(@current_player)
+        @current_player = new_player_state
+        @labyrinth.place_character(@current_player)
         log_resurrected
       else
         log_player_skip_turn
