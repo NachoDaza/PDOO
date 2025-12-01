@@ -195,5 +195,9 @@ public class Labyrinth {
         }
         return output;
     }
+    protected void setFuzzyPlayer(Player p){                                    // metodo necesario p4, mete fuzzyplayer al 
+                                                                                // hacer resurrect de un player
+        if (posOK(p.getRow(), p.getCol())) this.players[p.getRow()][p.getCol()]= p; 
+    }
 }
 

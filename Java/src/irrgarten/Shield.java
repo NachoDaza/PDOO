@@ -2,32 +2,20 @@
 
 package irrgarten;
 
-class Shield {
-    
-    private int uses;                                            //Atributos de instancia privados
-    private float protection;
-    
-    Shield(float protection, int uses ){                        //Constructor
+class Shield extends CombatElement {                       // ahora es parte de la generalizacion
+       
+    public Shield(float protection, int uses ){            // llama a super para llamar al constructor de la superclase abstracta
         
-        this.protection = protection;
-        this.uses = uses;
+        super(protection, uses);
     }
-    public float protect(){                                    //Metodo de instancia publico que devuelve un float
+    public float protect(){                                //Metodo de publico que delega en la superclase abstracta
         
-        if(uses > 0){
-            
-            uses--;
-            return protection;
-        }else return 0.0f;
+        return produceEffect();
     }
-    @Override                                                //Para sobrescribir el tostring
+    @Override                                              //Para sobrescribir el tostring y concatena con el de la superclase
     public String toString(){
         
-        return "\nS[" + protection + ", " + uses + "]";
-    }
-    public boolean discard(){                                //Metodo de instancia publico que devuelve un bool y usa metodo de clase Dice
-        
-        return Dice.discardElement(uses);
+        return "\nS" + super.toString();
     }
 }
 

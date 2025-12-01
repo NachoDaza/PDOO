@@ -1,40 +1,26 @@
-
+// clase que representa a los monsters del juego
 package irrgarten;
 
-class Monster {
+class Monster extends LabyrinthCharacter {
     
-    private static int INITIAL_HEALTH = 5;            //Atributo de clase privado
-    private final static int NULL = -1;               //Atributo de clase privado y constante para fuera del tablero
-    private String name;                              //Atributos privados
-    private float intelligence;
-    private float strength;
-    private float health;
-    private int row;
-    private int col;
+    private static final int INITIAL_HEALTH = 5;              // atr. clase para inicializar INITIAL_HEALTH    
     
-    public Monster(String name, float intelligence, float strength){      //Constructor con parametros row y col por defecto
+    public Monster(String name, float intelligence, float strength){      
         
-        this.name = name;
-        this.intelligence = intelligence;
-        this.strength = strength;
-        this.health = INITIAL_HEALTH;
-        this.row = NULL;
-        this.col = NULL;
-    }    
-    public boolean dead(){                                  //Metodo publico que devuelve true si el monstruo esta muerto
-        
-        return this.health <= 0;
-    }
+        super(name, intelligence, strength, INITIAL_HEALTH); // delega en superclase abstracta
+    } 
+    @Override                                               // para sobrescribir el metodo abstracto
     public float attack(){
         
-        return Dice.intensity(this.strength);               //Metodo publico que llama a un metodo de Dice (publico)
+        return Dice.intensity(getStrength());               //Metodo publico que llama a un metodo de Dice (publico)
     }
+    @Override                                               // para sobrescribir el metodo abstracto
     public boolean defend(float receivedAttack){            //Metodo que recibe un ataque en un monster si esta vivo, false si sobrevive
         
         boolean isDead = dead();
         if(!isDead){
             
-            float defensiveEnergy = Dice.intensity(this.intelligence);
+            float defensiveEnergy = Dice.intensity(getIntelligence());
             if(defensiveEnergy < receivedAttack){
                 
                 gotWounded();
@@ -42,20 +28,5 @@ class Monster {
             }
         }
         return isDead;
-    }
-    public void setPos(int row, int col){                   //Modificador unico de row/col
-        
-        this.row = row;
-        this.col = col;
-    }
-    @Override                                               //Para sobrescribir el metodo
-    public String toString(){                               //Muestra la informacion del objeto monstruo
-        
-        return "\nName: " + this.name + ", intelligence " + this.intelligence + ", strength " + this.strength + 
-                ", health " + this.health + ", pos (r-c) " + this.row + "-" + this.col;
-    }
-    private void gotWounded(){                              //Reduce en 1 la salud del monster
-        
-        this.health -= 1;
     }
 }

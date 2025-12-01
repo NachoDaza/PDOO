@@ -161,7 +161,11 @@ public class Game {
         
         if(Dice.resurrectPlayer()){
             
-            this.currentPlayer.resurrect();
+            this.currentPlayer.resurrect();                                     // llama a resurrect primero
+            FuzzyPlayer newPlayer = new FuzzyPlayer(this.currentPlayer);        // se crea un fuzzy player
+            this.currentPlayer = newPlayer;                                     // se actualiza current player
+            this.players.set(this.currentPlayerIndex, newPlayer);               // se sustituye en el array players
+            this.labyrinth.setFuzzyPlayer(newPlayer);                           // pone al jugador fuzzy en el labyrinth
             logResurrected();
         }else logPlayerSkipTurn();
     }

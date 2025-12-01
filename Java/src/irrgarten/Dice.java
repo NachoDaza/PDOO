@@ -3,6 +3,7 @@
 package irrgarten;
 
 import java.util.Random;                                       //Para incluir el random
+import java.util.ArrayList;
 
 public class Dice {
    
@@ -70,6 +71,12 @@ public class Dice {
         if(usesLeft <= 0) return true;
         if(usesLeft >= MAX_USES) return false;
         return generator.nextFloat() < 1.0f - ((float) usesLeft / MAX_USES);         //Para la probabilidad inversamente proporcional, es decir si tiene todos los usos no descarta 
+    }
+    public static Directions nextStep(Directions preference, ArrayList<Directions> validMoves, float intelligence){     // metodo practica 4
+        
+        if(intelligence / MAX_INTELLIGENCE > generator.nextFloat()) return preference;                  
+        int randomValidMoves = generator.nextInt(validMoves.size());                 // Si no pues calcula una pos random de validMoves
+        return validMoves.get(randomValidMoves);
     }
 }
 

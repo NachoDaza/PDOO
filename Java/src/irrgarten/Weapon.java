@@ -2,32 +2,20 @@
 
 package irrgarten;
 
-class Weapon {    
-
-    private float power;                        //Atributos de instancia privados
-    private int uses;
+class Weapon extends CombatElement {            // ahora es parte de la generalizacion
     
-    Weapon(float power, int uses){
+    public Weapon(float power, int uses){       // constructor llamando a super (constructor de la clase abstracta)
 
-        this.power = power;
-        this.uses = uses;
+        super(power,uses);
     }
-    public float attack(){                    //Método de instancia publico que devuelve float
+    public float attack(){                      // metodo publico que delega en metodo de la clase abstracta padre
         
-        if(uses > 0){
-            
-            uses--;
-            return power;
-        }else return 0.0f;
+        return produceEffect();
     }
-    @Override                                //Se usa para sobrescribir el toString
+    @Override                                   //Se usa para sobrescribir el toString y concatena con el de la clase padre
     public String toString(){
         
-        return "\nW[" + power + ", " + uses + "]";
-    }
-    public boolean discard(){                // Metodo publico que devuelve bool y usa la clase Dice
-            
-        return Dice.discardElement(uses);
+        return "\nW" + super.toString();
     }
 }
 
