@@ -4,6 +4,8 @@ module Irrgarten
   require_relative 'orientation'
   require_relative 'game_state'
   require_relative 'game_character'
+  require_relative 'player'
+  require_relative 'monster'
   class Game
 
     @@max_rounds = 10                                       #Atributos de clase privados (constantes)

@@ -3,6 +3,7 @@
 
 module Irrgarten
 
+  require_relative 'combat_element'
   class Weapon < CombatElement    # se declara como subclase
     def initialize(power, uses)
       super(power, uses)          # super llama al constructor de combatelement

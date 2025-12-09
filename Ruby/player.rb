@@ -4,6 +4,8 @@
 module Irrgarten
   require_relative 'weapon'
   require_relative 'shield'
+  require_relative 'labyrinth_character'
+
   class Player < LabyrinthCharacter                 # se declara como subclase
 
     attr_reader :number
@@ -13,6 +15,7 @@ module Irrgarten
     @@hits_2_lose = 3
     @@consecutive_hits_initial = 0
     @@initial_name = "Player #"
+
     def initialize(number, intelligence, strength)        #Constructor
       super(@@initial_name + number, intelligence, strength, @@initial_health)    #llama al constructor de superclase
       @number = number

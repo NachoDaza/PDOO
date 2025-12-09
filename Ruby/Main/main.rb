@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 module Irrgarten
-  require_relative '../game'
+  require_relative '../combat_element'
+  require_relative '../game_character'
   require_relative '../player'
-  require_relative '../UI/text_ui'
-  require_relative '../control/controller'
+  require_relative '../monster'
   require_relative '../dice'
   require_relative '../labyrinth'
-  require_relative '../monster'
+  require_relative '../game'
+  require_relative '../UI/text_ui'
+  require_relative '../control/controller'
 
   class Main
     N_PLAYERS = 2
