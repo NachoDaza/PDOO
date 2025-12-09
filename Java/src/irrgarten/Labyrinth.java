@@ -59,7 +59,7 @@ public class Labyrinth {
         for(int i=0; i<this.nRows; i++){
             
             for(int j=0; j<this.nCols; j++){
-                visualLabyrinth += this.labyrinth[i][j];
+                visualLabyrinth += this.labyrinth[i][j] + "         ";
             }
             visualLabyrinth += "\n";
         } 
@@ -117,7 +117,7 @@ public class Labyrinth {
     }
     private boolean emptyPos(int row, int col){                                 //Metodo para ver si esta vacia la casilla
         
-        if(this.posOK(row,col) && this.labyrinth[row][col] == EMPTY_CHAR) return true;
+        if(this.posOK(row,col) && this.labyrinth[row][col] == EMPTY_CHAR && !exitPos(row,col)) return true;
         return false;
     }
     private boolean monsterPos(int row, int col){                               //Metodo para ver si hay un monster en la casilla
