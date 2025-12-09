@@ -71,7 +71,7 @@ public class Game {
     public GameState getGameState(){                                            //Crea instancia GameState con toda la info
         
         return new GameState(this.labyrinth.toString(), this.players.toString(), 
-                this.monsters.toString(), this.players.size(), this.finished(), this.log);
+                this.monsters.toString(), this.currentPlayerIndex, this.finished(), this.log);
     }
     private void configureLabyrinth(){                                          //Configura el labyrinth
         
