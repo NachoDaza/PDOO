@@ -5,7 +5,9 @@ import irrgarten.UI.TextUI;
 
 public class MainDebug {
     public static void main(String[] args) {
+        
         System.out.println("\nStarting deterministic game...");
+        
         TextUI view = new TextUI();
         Game game = new Game(2, true); // debug=true -> usa configureLabyrinthDebug
 
