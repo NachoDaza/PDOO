@@ -35,7 +35,7 @@ module Irrgarten
       @col = col
     end
     def to_s
-      "#{@name}    #{@intelligence}     #{@strength}     #{@health}     #{@row}-#{@col}"        #to_s
+      "#{@name}    #{@intelligence}     #{@strength}        #{@health}     #{@row}-#{@col}"        #to_s
     end
     def attack
 

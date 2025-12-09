@@ -75,7 +75,7 @@ module Irrgarten
       @shields.each do |s|
         shields_text += "#{s.to_s}, "
       end
-      super + " #{@number}       #{@consecutive_hits}        #{weapons_text}        #{shields_text}"    #sobrescribe el de la superclase
+      super + "         #{@number}       #{@consecutive_hits}        #{weapons_text}        #{shields_text}"    #sobrescribe el de la superclase
     end
     private                                                       #Metodos a partir de aqui privados
     def receive_weapon(w)                                         #Metodo que agrega un arma y quizas quita alguna
