@@ -59,7 +59,7 @@ public class Labyrinth {
         for(int i=0; i<this.nRows; i++){
             
             for(int j=0; j<this.nCols; j++){
-                visualLabyrinth += this.labyrinth[i][j] + "         ";
+                visualLabyrinth += "          " + this.labyrinth[i][j] + "      ";
             }
             visualLabyrinth += "\n";
         } 
@@ -169,6 +169,7 @@ public class Labyrinth {
     private Monster putPlayer2D(int oldRow, int oldCol, int row, int col, Player player){       //Pone player 2d
         
         Monster output = null;                                                  //Inicializa monster null
+        
         if(canStepOn(row,col)){                                                 //Si se puede mover...
             
             if(posOK(oldRow, oldCol)){                                          //Si posOk

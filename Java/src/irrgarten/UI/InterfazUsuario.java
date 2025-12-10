@@ -47,35 +47,37 @@ public class InterfazUsuario extends JFrame implements UI {
      private void initComponentsManual() {
          
         setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);    // cerrar app al cerrar ventana
-        setSize(600, 500);                                          // tamanio ventana
+        setSize(750, 700);                                         // tamanio ventana principal
         setLayout(null);                                            // Layout absoluto, poner componentes con coordenadas absolutas
 
         taLabyrinth = new JTextArea();                              // creamos JTextArea para mostrar laberinto
         taLabyrinth.setEditable(false);                             // el usuario solo puede ver, no modificar contenido
-        taLabyrinth.setBounds(20, 20, 550, 100);                    // posicion y tamanio ventana
+        taLabyrinth.setBounds(125, 20, 400, 150);                    // posicion 20, 20 y ancho 750 y alto 200
         add(taLabyrinth);                                           // aniadir componente al JFrame
 
         taPlayers = new JTextArea();                                // idem para jugadores
         taPlayers.setEditable(false);
-        taPlayers.setBounds(20, 130, 250, 80);
+        taPlayers.setBounds(20, 190, 700, 150);
+        taPlayers.setLineWrap(true);                                // Habilita el salto automático de línea
+        taPlayers.setWrapStyleWord(true);
         add(taPlayers);
 
         taMonsters = new JTextArea();                               // idem para monstruos
         taMonsters.setEditable(false);
-        taMonsters.setBounds(300, 130, 270, 80);
+        taMonsters.setBounds(20, 360, 700, 150);
         add(taMonsters);
 
         taLog = new JTextArea();                                    // idem para logs (mensajes)
         taLog.setEditable(false);
-        taLog.setBounds(20, 220, 550, 150);
+        taLog.setBounds(20, 530, 700, 50);
         add(taLog);
 
         lblCurrentPlayer = new JLabel("Current Player: ");          // Creamos JLabel para current player
-        lblCurrentPlayer.setBounds(20, 380, 200, 20);               // posicion y tamanio ventana
+        lblCurrentPlayer.setBounds(20, 620, 300, 20);               // posicion y tamanio ventana
         add(lblCurrentPlayer);                                      // aniadir componente al JFrame
 
         lblWinner = new JLabel("Winner: ");                         // idem para Winner
-        lblWinner.setBounds(250, 380, 200, 20);
+        lblWinner.setBounds(350, 620, 300, 20);
         add(lblWinner);
     }
 
