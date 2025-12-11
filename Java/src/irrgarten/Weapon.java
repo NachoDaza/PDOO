@@ -15,7 +15,7 @@ class Weapon extends CombatElement {            // ahora es parte de la generali
     @Override                                   //Se usa para sobrescribir el toString y concatena con el de la clase padre
     public String toString(){
         
-        return "\nW" + super.toString();
+        return "W" + super.toString();
     }
 }
 

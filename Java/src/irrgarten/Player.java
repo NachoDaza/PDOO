@@ -123,11 +123,13 @@ class Player extends LabyrinthCharacter{
   }
   private Weapon newWeapon(){                                                   //Metodo que crea un arma llamando al random de Dice
 
-    return new Weapon(Dice.weaponPower(), Dice.usesLeft());
+    //return new Weapon(Dice.weaponPower(), Dice.usesLeft());
+    return this.weaponCardDeck.nextCard();                                      // Deberia usarse esto para implementar del todo la baraja de cartas
   }
   private Shield newShield(){
 
-    return new Shield(Dice.shieldPower(), Dice.usesLeft());                     //Metodo que crea un shield llamando al random de Dice
+    //return new Shield(Dice.shieldPower(), Dice.usesLeft());                     //Metodo que crea un shield llamando al random de Dice
+    return this.shieldCardDeck.nextCard();                                      // Deberia usarse esto para implementar del todo la baraja de cartas
   }
   protected float sumWeapons(){                                                 //Metodo que calcula la suma de los attack de todas las armas del array
 
