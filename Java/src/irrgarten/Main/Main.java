@@ -2,8 +2,9 @@
 package irrgarten.Main;
 
 import irrgarten.*;
-import irrgarten.UI.InterfazUsuario;
-import irrgarten.control.Controller;
+import irrgarten.UI.InterfazUsuario;                // si se quiere usar el graph ui
+import irrgarten.control.Controller;              
+// import irrgarten.UI.TextUI;                      // si se quiere usar el textui
 
 public class Main {
         
@@ -16,6 +17,7 @@ public class Main {
         boolean debug = false;
         
         InterfazUsuario view = new InterfazUsuario();       // crear interfaz grafica
+        // TextUI view = new TextUI();                      // crear interfaz texto
         Game game = new Game(N_PLAYERS, debug);
         Controller controller = new Controller(game, view);
         

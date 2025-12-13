@@ -13,6 +13,12 @@ public class Cursors extends JDialog {
         super(parent, modal);                                   // llama al constructor de JDialog
         setTitle("Choose Direction");
         setSize(300, 200);
+        
+        int parentX = parent.getX();                            // ponerlo en la esquina superior derecha de la otra ventana
+        int parentY = parent.getY();
+        int parentWidth = parent.getWidth();
+        setLocation(parentX + parentWidth, parentY);
+        
         setLayout(null);
 
         // Botón UP

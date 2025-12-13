@@ -15,7 +15,7 @@ class Shield extends CombatElement {                       // ahora es parte de 
     @Override                                              //Para sobrescribir el tostring y concatena con el de la superclase
     public String toString(){
         
-        return "\nS" + super.toString();
+        return "S" + super.toString() + "      ";
     }
 }
 

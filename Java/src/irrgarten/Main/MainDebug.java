@@ -1,3 +1,4 @@
+
 package irrgarten.Main;
 
 import irrgarten.*;
@@ -6,27 +7,43 @@ import irrgarten.UI.TextUI;
 public class MainDebug {
     public static void main(String[] args) {
         
-        System.out.println("\nStarting deterministic game...");
-        
-        TextUI view = new TextUI();
-        Game game = new Game(2, true); // debug=true -> usa configureLabyrinthDebug
+       System.out.println("\nStarting deterministic game...");
 
-        // Secuencia predefinida de movimientos
-        Directions[] movesPlayer1 = {Directions.RIGHT, Directions.DOWN, Directions.DOWN, Directions.RIGHT, Directions.RIGHT};
-        Directions[] movesPlayer2 = {Directions.DOWN, Directions.RIGHT, Directions.DOWN, Directions.RIGHT, Directions.DOWN};
+        TextUI view = new TextUI();
+        Game game = new Game(2, true);    // debug=true
+
+        // Movimientos prefijados para los dos jugadores.
+        Directions[] p1 = {
+            Directions.RIGHT, Directions.DOWN, Directions.DOWN,
+            Directions.RIGHT, Directions.RIGHT, Directions.UP,
+            Directions.UP, Directions.RIGHT
+        };
+
+        Directions[] p2 = {
+            Directions.DOWN, Directions.RIGHT, Directions.DOWN,
+            Directions.RIGHT, Directions.UP, Directions.RIGHT,
+            Directions.RIGHT, Directions.DOWN
+        };
 
         int turn = 0;
-        while (!game.finished() && turn < movesPlayer1.length) {
 
-            game.nextStep(movesPlayer1[turn]);
+        // Mientras no termine y tengamos movimientos
+        while (!game.finished() && turn < p1.length) {
+
+            System.out.println("\n-- Player 1 turn " + turn + " --");
+            game.nextStep(p1[turn]);
             view.showGame(game.getGameState());
 
-            game.nextStep(movesPlayer2[turn]);
+            if (game.finished()) break;
+
+            System.out.println("\n-- Player 2 turn " + turn + " --");
+            game.nextStep(p2[turn]);
             view.showGame(game.getGameState());
 
             turn++;
         }
 
+        // Resultado final
         if (game.finished()) {
             System.out.println("\nGame finished! We have a winner!");
         } else {
