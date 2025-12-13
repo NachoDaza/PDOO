@@ -93,7 +93,7 @@ class Player extends LabyrinthCharacter{
   public String toString(){                                                     // utiliza el toString de la superclase y completa
 
     return super.toString() + ", number " + this.number + ", consecutive hits " 
-            + this.consecutiveHits + " weapons " + this.weapons + " , shields " + this.shields;
+            + this.consecutiveHits + " \nweapons " + this.weapons + " , shields " + this.shields;
   }
   private void receiveWeapon(Weapon w){                                         //Metodo que agrega arma y quizas descarta las otras
 

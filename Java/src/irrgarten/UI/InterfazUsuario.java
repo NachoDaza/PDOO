@@ -52,7 +52,7 @@ public class InterfazUsuario extends JFrame implements UI {
 
         taLabyrinth = new JTextArea();                              // creamos JTextArea para mostrar laberinto
         taLabyrinth.setEditable(false);                             // el usuario solo puede ver, no modificar contenido
-        taLabyrinth.setBounds(125, 20, 400, 150);                    // posicion 20, 20 y ancho 750 y alto 200
+        taLabyrinth.setBounds(100, 20, 480, 150);                    // posicion 20, 20 y ancho 750 y alto 200
         add(taLabyrinth);                                           // aniadir componente al JFrame
 
         taPlayers = new JTextArea();                                // idem para jugadores
