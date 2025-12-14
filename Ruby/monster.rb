@@ -4,6 +4,7 @@
 module Irrgarten
 
   class Monster < LabyrinthCharacter                                #Se declara como subclase
+    public_class_method :new
     @@initial_health = 5                                            #Atributo de clase privado (constantes)
     def initialize(name, intelligence, strength)             #Constructor llamando al de la superclase
       super(name, intelligence, strength, @@initial_health)

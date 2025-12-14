@@ -4,6 +4,7 @@
 module Irrgarten
 
   class CombatElement                         #superclase
+    private_class_method :new
     def initialize(effect, uses)       #constructor
       @effect = effect.to_f
       @uses = uses.to_i

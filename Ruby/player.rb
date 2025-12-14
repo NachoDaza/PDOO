@@ -7,6 +7,7 @@ module Irrgarten
   require_relative 'labyrinth_character'
 
   class Player < LabyrinthCharacter                 # se declara como subclase
+    public_class_method :new
 
     attr_reader :number
     @@max_weapons = 2                               #Atributos de clase privados (constantes)

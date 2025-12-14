@@ -10,6 +10,7 @@ module Irrgarten
     public
     attr_reader :row, :col
     @@null = -1                                     # atributo de clase
+    private_class_method :new                       # poner private el new y asi no se crean instancias, solo en subclases
     def initialize(name, intelligence, strength, health)
       @name = name
       @intelligence = intelligence.to_f
@@ -26,7 +27,6 @@ module Irrgarten
       @row = other.row
       @col = other.col
     end
-    #private_class_method :new                       # poner private el new y asi no se crean instancias, solo en subclases
     def dead
       @health <= 0                                  # devuelve true si el monster esta muerto
     end

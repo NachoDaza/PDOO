@@ -4,6 +4,7 @@
 module Irrgarten
 
   class Shield < CombatElement
+    public_class_method :new
     def initialize(protection, uses)
       super(protection, uses)               # llama al constructor de la superclase
     end
